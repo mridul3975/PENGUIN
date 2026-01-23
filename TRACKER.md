@@ -3,8 +3,8 @@
 ## Infrastructure & Setup
 
 ### Backend Foundation
-- [ ] Set up Express app with TypeScript!
-- [ ] Configure tsconfig.json
+- [x] Set up Express app with TypeScript!
+- [x] Configure tsconfig.json
 - [ ] Set up dev environment (nodemon, ts-node)
 - [ ] Create basic server structure
 

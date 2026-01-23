@@ -1,13 +1,30 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+	"name": "server",
+	"version": "1.0.0",
+	"description": "",
+	"type": "module",
+	"main": "index.ts",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"check": "biome check",
+		"dev": "nodemon --exec \"node --loader ts-node/esm\" index.ts"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devDependencies": {
+		"@biomejs/biome": "2.3.12",
+		"@types/express": "^5.0.6",
+		"@types/node": "^25.0.10",
+		"@types/pg": "^8.16.0",
+		"drizzle-kit": "^0.31.8",
+		"nodemon": "^3.1.11",
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.3"
+	},
+	"dependencies": {
+		"drizzle-orm": "^0.45.1",
+		"express": "^5.2.1",
+		"pg": "^8.17.2"
+	}
 }
