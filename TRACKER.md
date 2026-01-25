@@ -3,14 +3,17 @@
 ## Infrastructure & Setup
 
 ### Backend Foundation
+
 - [x] Set up Express app with TypeScript!
 - [x] Configure tsconfig.json
-- [ ] Set up dev environment (nodemon, ts-node)
-- [ ] Create basic server structure
+- [x] Set up dev environment (nodemon, ts-node)
+- [x] Create basic server structure
 
 ### Database Setup
-- [ ] Install Drizzle ORM and dependencies
-- [ ] Configure database connection (PostgreSQL)
+
+- [x] Install Drizzle ORM and dependencies
+- [x] Configure database connection (PostgreSQL)
+- [ ] Design database architecture
 - [ ] Create schema: Users table
 - [ ] Create schema: Events table
 - [ ] Create schema: Bookings table
@@ -18,6 +21,7 @@
 - [ ] Run initial migrations
 
 ### Frontend Setup (Tailwind v4)
+
 - [ ] Set up Vite project with TypeScript
 - [ ] Configure tsconfig.json for frontend
 - [ ] Set up project structure (src/components, src/pages, etc.)
@@ -27,6 +31,7 @@
 - [ ] Configure dark mode support
 
 ### UI Components Library (Shadcn)
+
 - [ ] Install shadcn UI
 - [ ] Add Button component
 - [ ] Add Input component
@@ -39,6 +44,7 @@
 ## User Module
 
 ### Authentication Backend
+
 - [ ] Implement password hashing (bcrypt)
 - [ ] Create JWT token generation/validation
 - [ ] Create auth middleware for protected routes
@@ -48,12 +54,14 @@
 - [ ] Integrate Google OAuth (passport/google-auth-library)
 
 ### User Profile Management
+
 - [ ] GET /profile (user profile)
 - [ ] PUT /profile (update profile)
 - [ ] Create useAuthStore (user, token, isAuthenticated)
 - [ ] Implement store persistence (localStorage)
 
 ### User Pages & Components
+
 - [ ] Create page: Login
 - [ ] Create page: Sign Up
 - [ ] Create page: User Profile
@@ -64,12 +72,14 @@
 ## Event Module
 
 ### Event Backend API
+
 - [ ] GET /events (fetch all events with pagination)
 - [ ] GET /events/:id (event details)
 - [ ] GET /events?category=X (filter by category)
 - [ ] GET /categories (fetch all categories)
 
 ### Event Frontend
+
 - [ ] Create useEventStore (events, filters, pagination)
 - [ ] Set up Axios instance with JWT interceptors
 - [ ] Create API service module for events
@@ -85,12 +95,14 @@
 ## Admin Dashboard Module
 
 ### Admin Event Management
+
 - [ ] POST /events (create event - admin only)
 - [ ] PUT /events/:id (update event - admin only)
 - [ ] DELETE /events/:id (delete event - admin only)
 - [ ] Create Admin-only middleware/routes
 
 ### Admin Dashboard Pages
+
 - [ ] Create page: Admin Dashboard
 - [ ] Create admin form for event creation
 - [ ] Create admin form for event updates
@@ -101,6 +113,7 @@
 ## Booking Module
 
 ### Booking Backend API
+
 - [ ] POST /bookings (create booking with seat locking)
 - [ ] Implement database transactions for seat reservation
 - [ ] Implement seat availability check
@@ -109,6 +122,7 @@
 - [ ] GET /bookings/user/:userId (user's bookings)
 
 ### Booking Frontend
+
 - [ ] Create useBookingStore (cart items, booking state)
 - [ ] Create API service module for bookings
 - [ ] Create BookingForm component
@@ -121,11 +135,13 @@
 ## Integration & Polish
 
 ### API Layer Setup
+
 - [ ] Add error handling and retry logic
 - [ ] Set up request/response interceptors
 - [ ] Implement proper error responses
 
 ### Code Quality
+
 - [ ] End-to-end TypeScript validation
 - [ ] Drizzle-Zod integration for validation
 - [ ] Type safety from DB schema to frontend
@@ -133,7 +149,8 @@
 ---
 
 ## Summary
+
 **Total Tasks**: 75  
 **Completed**: 0  
 **In Progress**: 0  
-**Remaining**: 75  
+**Remaining**: 75

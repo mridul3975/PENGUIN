@@ -2,12 +2,12 @@
 	"name": "server",
 	"version": "1.0.0",
 	"description": "",
-	"type": "module",
-	"main": "index.ts",
+	"main": "server.ts",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"check": "biome check",
-		"dev": "nodemon --exec \"node --loader ts-node/esm\" server.ts"
+		"dev": "nodemon --exec ts-node server.ts",
+		"push": "npx drizzle-kit push"
 	},
 	"keywords": [],
 	"author": "",
@@ -15,6 +15,7 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.3.12",
 		"@types/express": "^5.0.6",
+		"@types/morgan": "^1.9.10",
 		"@types/node": "^25.0.10",
 		"@types/pg": "^8.16.0",
 		"drizzle-kit": "^0.31.8",
@@ -23,8 +24,12 @@
 		"typescript": "^5.9.3"
 	},
 	"dependencies": {
+		"@types/cors": "^2.8.19",
+		"cors": "^2.8.6",
+		"dotenv": "^17.2.3",
 		"drizzle-orm": "^0.45.1",
 		"express": "^5.2.1",
+		"morgan": "^1.10.1",
 		"pg": "^8.17.2"
 	}
 }
