@@ -5,6 +5,7 @@ export const usersTable = pgTable("users", {
   name: varchar().notNull(),
   age: integer().notNull(),
   email: varchar().notNull().unique(),
-  password:varchar().notNull(),
+  password: varchar().notNull(),
   role: varchar().notNull(),
 });
+

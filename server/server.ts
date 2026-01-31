@@ -2,6 +2,7 @@ import express from "express";
 import morgan from "morgan";
 import router from "./routes/router";
 import cors from "cors";
+import { env } from "./lib/utils/env";
 
 const app = express();
 const port = 8080;
