@@ -17,6 +17,10 @@ export async function loginUser(email: string, plainPassword: string) {
     //Email check
     const userFromDB = await emailExists(email);
 
+    if (userFromDB === null) {
+        throw new Error("User does not exits, cannot login.")
+    }
+
     // verify password
     const isPasswordCorrect = await bcrypt.compare(plainPassword, userFromDB.password);
     if (!isPasswordCorrect) {
@@ -51,12 +55,16 @@ export async function getUserById(userId: number) {
 export async function emailExists(email: string) {
     const cleanEmail = email.toLowerCase().trim();
 
+
     const result = await db.select().from(usersTable).where(
         eq(usersTable.email, cleanEmail)
     ).limit(1);
 
-    if (result.length < 1) throw new Error("womp womp: user not found");
-    return result[0]
+    if (result.length > 0) {
+        return result[0]
+    } else {
+        return null;
+    }
 }
 
 export async function hashPassword(password: string) {

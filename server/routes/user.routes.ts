@@ -60,7 +60,7 @@ router.post("/signup", async (req, res) => {
 
 		//check user exists
 		const userExists = await emailExists(parsedUser.email);
-		if (userExists) {
+		if (userExists !== null) {
 			return res.status(400).json({
 				message: "user with this email already exists"
 			});
@@ -68,7 +68,10 @@ router.post("/signup", async (req, res) => {
 
 		const hashedPassword = await hashPassword(parsedUser.password);
 		// create new user
-		const result = await createNewUser(parsedUser);
+		await createNewUser({
+			...parsedUser,
+			password: hashedPassword
+		});
 
 		const token = await loginUser(
 			parsedUser.email,
