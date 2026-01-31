@@ -84,10 +84,16 @@ router.post("/signup", async (req, res) => {
 		})
 	}
 	catch (error) {
+		let errorMessage = "Server Internal Error";
+
+		if (error instanceof Error) {
+			errorMessage = error.message;
+		}
+
 		return res.status(500).json({
 			status: "error",
-			error,
-		})
+			error: errorMessage,
+		});
 	}
 });
 

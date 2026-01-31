@@ -55,7 +55,6 @@ export async function getUserById(userId: number) {
 export async function emailExists(email: string) {
     const cleanEmail = email.toLowerCase().trim();
 
-
     const result = await db.select().from(usersTable).where(
         eq(usersTable.email, cleanEmail)
     ).limit(1);
