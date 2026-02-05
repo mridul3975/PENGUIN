@@ -4,9 +4,9 @@
 	"description": "",
 	"main": "server.ts",
 	"scripts": {
-		"check": "biome check",
 		"dev": "nodemon --exec ts-node server.ts",
-		"push": "npx drizzle-kit push"
+		"push": "npx drizzle-kit push",
+		"check": "npx @biomejs/biome check --write"
 	},
 	"keywords": [],
 	"author": "",

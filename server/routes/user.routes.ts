@@ -1,133 +1,107 @@
 import express from "express";
-import { emailExists, getAllUsers, getUserById, loginUser } from "../lib/utils/users";
 import z from "zod";
+import {
+	emailExists,
+	getAllUsers,
+	getUserById,
+	loginUser,
+} from "../lib/utils/users";
+
 const router = express.Router();
-import { hashPassword, createNewUser } from "../lib/utils/users";
+
+import { AppError, tryCatch } from "../lib/utils/tryCatch";
+import { createNewUser, hashPassword } from "../lib/utils/users";
+import { validateTypes } from "../lib/utils/zod";
 
 // /user => GET => Get all users
-router.get('/', async (req, res) => {
-	try {
-		const page = req.query.page ? parseInt(req.query.page as string) : 1;
-		const pageSize = req.query.pageSize ? parseInt(req.query.pageSize as string) : 10;
+router.get(
+	"/",
+	tryCatch(async (req, res) => {
+		const page = req.query.page ? parseInt(req.query.page as string, 10) : 1;
+		const pageSize = req.query.pageSize
+			? parseInt(req.query.pageSize as string, 10)
+			: 10;
 
 		const users = await getAllUsers(page, pageSize);
-		res.json({ message: 'Users retrieved successfully!', users });
-	} catch (error) {
-		res.status(500).json({ message: 'Error retrieving users.' });
-	}
-});
+		res.json({ message: "Users retrieved successfully!", users });
+	}),
+);
 
 // /user/:id => GET => Get user by ID
-router.get('/:id',
-	async (req, res) => {
-		try {
-			const userid = parseInt(req.params.id);
-			const user = await getUserById(userid);
+router.get(
+	"/:id",
+	tryCatch(async (req, res) => {
+		const userid = parseInt(req.params.id as string, 10);
+		const user = await getUserById(userid);
 
-			if (user) {
-				res.json({ message: 'User found!', user });
-			} else {
-				res.status(404).json({ message: 'User not found!' });
-			}
-		} catch (error) {
-			res.status(500).json({ message: 'Error retrieving user.' });
+		if (user) {
+			res.json({ message: "User found!", user });
+		} else {
+			res.status(404).json({ message: "User not found!" });
 		}
-	});
+	}),
+);
 
 // /user/signup => POST => Create new user
-router.post("/signup", async (req, res) => {
-	try {
+router.post(
+	"/signup",
+	tryCatch(async (req, res) => {
 		const newUserBody = req.body;
 
-		// validate input
-		const UserSchema = {
+		// 1. Validate input (Consider moving UserSchema outside the handler)
+		const signupSchema = z.object({
 			name: z.string().min(1),
 			email: z.email(),
 			password: z.string().min(6),
-			age: z.coerce.number().min(0).max(120)
+			age: z.coerce.number().min(0).max(120),
+		});
+
+		const parsed = validateTypes(signupSchema, newUserBody);
+
+		// 2. Check if user exists
+		const userExists = await emailExists(parsed.email);
+		if (userExists) {
+			throw new AppError("Email and password are required", 400);
 		}
 
-		let parsedUser = null;
+		// 3. Process data
+		const hashedPassword = await hashPassword(parsed.password);
 
-		try {
-			parsedUser = z.object(UserSchema).parse(newUserBody); // validate type
-		} catch {
-			console.error("Input mismatch: ", newUserBody)
-			return res.status(400).json({
-				message: "Bad Request. Input type mismatch."
-			})
-		}
-
-		//check user exists
-		const userExists = await emailExists(parsedUser.email);
-		if (userExists !== null) {
-			return res.status(400).json({
-				message: "user with this email already exists"
-			});
-		}
-
-		const hashedPassword = await hashPassword(parsedUser.password);
-		// create new user
 		await createNewUser({
-			...parsedUser,
-			password: hashedPassword
+			...parsed,
+			password: hashedPassword,
 		});
 
-		const token = await loginUser(
-			parsedUser.email,
-			parsedUser.password
-		);
+		const token = await loginUser(parsed.email, parsed.password);
 
-		res.json({
+		// 4. Send Success
+		return res.json({
 			status: "success",
-			data: token
-		})
-	}
-	catch (error) {
-		let errorMessage = "Server Internal Error";
-
-		if (error instanceof Error) {
-			errorMessage = error.message;
-		}
-
-		return res.status(500).json({
-			status: "error",
-			error: errorMessage,
+			data: token,
 		});
-	}
-});
+	}),
+);
 
 // /user/login => POST => Login for existing users
-router.post("/login", async (req, res) => {
-	try {
-		const newUserbody = req.body;
-		const loginSchema = {
+router.post(
+	"/login",
+	tryCatch(async (req, res) => {
+		const loginBody = req.body;
+		const loginSchema = z.object({
 			email: z.email(),
-			password: z.string().min(6)
-		}
-		let parsedBody = null;
-		try {
-			parsedBody = z.object(loginSchema).parse(newUserbody);
-		} catch {
-			console.error("Input mismatch: ", newUserbody)
-			return res.status(400).json({
-				message: "Bad Request. Input type mismatch."
-			})
-		}
+			password: z.string().min(6),
+		});
+
+		const parsed = validateTypes(loginSchema, loginBody);
+
 		// login
-		const jwtToken = await loginUser(parsedBody.email, parsedBody.password)
+		const jwtToken = await loginUser(parsed.email, parsed.password);
 
-		res.json({
+		return res.json({
 			data: jwtToken,
-			status: "success"
-		})
-	} catch (error) {
-		res.status(500).json({
-			received: false,
-
-		})
-
-	}
-});
+			status: "success",
+		});
+	}),
+);
 
 export default router;
