@@ -4,7 +4,7 @@ import morgan from "morgan";
 import router from "./routes/router";
 
 const app = express();
-const port = 8080;
+const port = 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));

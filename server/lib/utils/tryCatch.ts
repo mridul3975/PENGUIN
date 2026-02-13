@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 
-export class AppError extends Error {
+export class RouteError extends Error {
 	public readonly statusCode: number;
 	public readonly data?: object; // Optional property
 	public readonly type?: string;
@@ -39,7 +39,7 @@ export const tryCatch = (handler: AsyncHandler) => {
 			let errorData: object = {};
 			let errorType: string = "server";
 
-			if (error instanceof AppError) {
+			if (error instanceof RouteError) {
 				statusCode = error.statusCode;
 				errorMessage = error.message;
 

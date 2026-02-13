@@ -9,7 +9,7 @@ import {
 
 const router = express.Router();
 
-import { AppError, tryCatch } from "../lib/utils/tryCatch";
+import { RouteError, tryCatch } from "../lib/utils/tryCatch";
 import { createNewUser, hashPassword } from "../lib/utils/users";
 import { validateTypes } from "../lib/utils/zod";
 
@@ -19,11 +19,18 @@ router.get(
 	tryCatch(async (req, res) => {
 		const page = req.query.page ? parseInt(req.query.page as string, 10) : 1;
 		const pageSize = req.query.pageSize
-			? parseInt(req.query.pageSize as string, 10)
+			? parseInt(req.query.pageSize as string)
 			: 10;
 
 		const users = await getAllUsers(page, pageSize);
-		res.json({ message: "Users retrieved successfully!", users });
+		if (users) {
+			return res.json({
+				status: "Users retrieved successfully!",
+				data: users,
+			});
+		} else {
+			throw new RouteError("No Users Found", 404);
+		}
 	}),
 );
 
@@ -35,9 +42,12 @@ router.get(
 		const user = await getUserById(userid);
 
 		if (user) {
-			res.json({ message: "User found!", user });
+			return res.json({
+				status: "success",
+				data: user,
+			});
 		} else {
-			res.status(404).json({ message: "User not found!" });
+			throw new RouteError("User not found", 404);
 		}
 	}),
 );
@@ -61,24 +71,22 @@ router.post(
 		// 2. Check if user exists
 		const userExists = await emailExists(parsed.email);
 		if (userExists) {
-			throw new AppError("Email and password are required", 400);
+			throw new RouteError("Email already exists", 400);
 		}
 
 		// 3. Process data
 		const hashedPassword = await hashPassword(parsed.password);
 
-		await createNewUser({
+		const newUser = await createNewUser({
 			...parsed,
 			password: hashedPassword,
 		});
 
 		const token = await loginUser(parsed.email, parsed.password);
-
 		// 4. Send Success
-		return res.json({
-			status: "success",
-			data: token,
-		});
+		if (token) { return res.json({ status: "success", data: token, id: newUser.id }); } else {
+			throw new RouteError("Invalid token", 403);
+		}
 	}),
 );
 
@@ -97,10 +105,16 @@ router.post(
 		// login
 		const jwtToken = await loginUser(parsed.email, parsed.password);
 
-		return res.json({
-			data: jwtToken,
-			status: "success",
-		});
+		if (jwtToken) {
+			return res.json({
+				status: "success",
+				data: {
+					token: jwtToken,
+				},
+			});
+		} else {
+			throw new RouteError("Unauthorized user", 401);
+		}
 	}),
 );
 

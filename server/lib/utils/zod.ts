@@ -1,5 +1,5 @@
 import type { ZodObject, ZodRawShape, z } from "zod";
-import { AppError } from "./tryCatch";
+import { RouteError } from "./tryCatch";
 
 export function validateTypes<T extends ZodRawShape>(
 	schema: ZodObject<T>,
@@ -8,7 +8,7 @@ export function validateTypes<T extends ZodRawShape>(
 	const validation = schema.safeParse(body);
 
 	if (!validation.success) {
-		throw new AppError("Input Mismatch", 400, validation.error.issues, "zod");
+		throw new RouteError("Input Mismatch", 400, validation.error.issues, "zod");
 	}
 
 	return validation.data;

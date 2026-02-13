@@ -4,7 +4,7 @@ import { env } from "./lib/utils/env";
 
 export default defineConfig({
 	out: "./drizzle",
-	schema: "./db/schema.ts",
+	schema: "./db/*",
 	dialect: "postgresql",
 	dbCredentials: {
 		url: env.DATABASE_URL,
