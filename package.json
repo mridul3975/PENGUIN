@@ -1,5 +1,7 @@
 {
-  "dependencies": {},
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.4"
+  },
   "devDependencies": {
     "@biomejs/biome": "2.4.0"
   }
