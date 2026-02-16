@@ -1,5 +1,7 @@
 import express from "express";
-import z from "zod";
+import cors from "cors";
+
+import z, { flattenError } from "zod";
 import {
 	emailExists,
 	getAllUsers,
@@ -12,6 +14,8 @@ const router = express.Router();
 import { RouteError, tryCatch } from "../lib/utils/tryCatch";
 import { createNewUser, hashPassword } from "../lib/utils/users";
 import { validateTypes } from "../lib/utils/zod";
+import strict from "node:assert/strict";
+import { requireRole } from "../middlewares/auth";
 
 // /user => GET => Get all users
 router.get(
@@ -91,31 +95,24 @@ router.post(
 );
 
 // /user/login => POST => Login for existing users
-router.post(
-	"/login",
-	tryCatch(async (req, res) => {
-		const loginBody = req.body;
-		const loginSchema = z.object({
-			email: z.email(),
-			password: z.string().min(6),
-		});
+router.post("/login", tryCatch(async (req, res) => {
+	const loginBody = req.body;
+	const loginSchema = z.object({
+		email: z.email(),
+		password: z.string().min(6),
+	});
 
-		const parsed = validateTypes(loginSchema, loginBody);
+	const parsed = validateTypes(loginSchema, loginBody);
 
-		// login
-		const jwtToken = await loginUser(parsed.email, parsed.password);
+	const jwtToken = await loginUser(parsed.email, parsed.password);
 
-		if (jwtToken) {
-			return res.json({
-				status: "success",
-				data: {
-					token: jwtToken,
-				},
-			});
-		} else {
-			throw new RouteError("Unauthorized user", 401);
-		}
-	}),
-);
+	res.cookie("token", jwtToken, {
+		httpOnly: true,
+		secure: false,
+		sameSite: "lax",
+	});
+
+	res.json({ status: "success" });
+}));
 
 export default router;

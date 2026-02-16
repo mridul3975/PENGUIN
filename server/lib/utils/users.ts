@@ -21,14 +21,13 @@ export function verifyPassword({
 }
 
 export async function loginUser(email: string, plainPassword: string) {
-	//Email check
-	const userFromDB = await emailExists(email);
+	const cleanEmail = email.toLowerCase().trim();
+	const userFromDB = await emailExists(cleanEmail);
 
-	if (userFromDB === null) {
-		throw new Error("User does not exits, cannot login.");
+	if (!userFromDB) {
+		throw new Error("User does not exist, cannot login.");
 	}
 
-	// verify password
 	const isPasswordCorrect = await bcrypt.compare(
 		plainPassword,
 		userFromDB.password,
@@ -37,15 +36,9 @@ export async function loginUser(email: string, plainPassword: string) {
 		throw new Error("Password incorrect");
 	}
 
-	// return token after verification
 	const secret = env.JWT_SECRET;
-	const payload: Payload = {
-		email,
-
-	};
-	const token = jwt.sign(payload, secret, {
-		expiresIn: "7d",
-	});
+	const payload: Payload = { email: cleanEmail };
+	const token = jwt.sign(payload, secret, { expiresIn: "7d" });
 
 	return token;
 }
@@ -82,6 +75,7 @@ export async function getUserById(userId: number) {
 	return result[0] ?? { id: userId, name: "", email: "", age: 0, role: "guest" };
 }
 export async function getUserByEmail(email: string) {
+	const cleanEmail = email.toLowerCase().trim();
 	const result = await db
 		.select({
 			id: usersTable.id,
@@ -91,7 +85,7 @@ export async function getUserByEmail(email: string) {
 			role: usersTable.role,
 		})
 		.from(usersTable)
-		.where(eq(usersTable.email, email))
+		.where(eq(usersTable.email, cleanEmail))
 		.limit(1);
 	return result[0];
 }
