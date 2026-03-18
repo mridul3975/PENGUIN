@@ -7,7 +7,47 @@ export function useAuth() {
 		login: useLogin(),
 		signup: useSignup(),
 		logout: useLogout(),
+		me: useMe(),
 	};
+}
+
+export type UserProfile = {
+	id: number;
+	name: string;
+	email: string;
+	age: number;
+	role: string;
+};
+
+export type MeResponse =
+	| {
+			status: "success";
+			data: UserProfile;
+	  }
+	| {
+			status: "error";
+			message: string;
+			error: {
+				data: Record<string, string>;
+				type: string;
+			};
+	  };
+
+export async function fetchMe() {
+	const res = await apiClient(`/user/me`, {
+		method: "GET",
+		credentials: "include",
+	});
+
+	const parsedRes = (await res.json()) as MeResponse;
+
+	if (!res.ok || parsedRes.status !== "success") {
+		const errorMessage =
+			"message" in parsedRes ? parsedRes.message : "Unauthorized";
+		throw new Error(errorMessage);
+	}
+
+	return parsedRes.data;
 }
 
 export type LoginInput = {
@@ -169,6 +209,37 @@ export function useLogout() {
 	}
 
 	return {
+		execute,
+		isLoading,
+		error,
+	};
+}
+
+export function useMe() {
+	const [data, setData] = useState<UserProfile | null>(null);
+	const [isLoading, setIsLoading] = useState(false);
+	const [error, setError] = useState<null | string>(null);
+
+	async function execute() {
+		setIsLoading(true);
+
+		try {
+			const me = await fetchMe();
+			setData(me);
+			setError(null);
+			setIsLoading(false);
+			return me;
+		} catch (err) {
+			const errorMessage = err instanceof Error ? err.message : "Unauthorized";
+			setIsLoading(false);
+			setError(errorMessage);
+			setData(null);
+			throw new Error(errorMessage);
+		}
+	}
+
+	return {
+		data,
 		execute,
 		isLoading,
 		error,

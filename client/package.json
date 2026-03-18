@@ -13,6 +13,8 @@
 	"dependencies": {
 		"@radix-ui/react-slot": "^1.2.4",
 		"@tailwindcss/vite": "^4.1.18",
+		"@tanstack/react-router": "^1.167.5",
+		"@tanstack/react-router-devtools": "^1.166.9",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
 		"embla-carousel-react": "^8.6.0",
@@ -27,6 +29,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.0",
+		"@tanstack/router-plugin": "^1.166.14",
 		"@types/node": "^25.2.3",
 		"@types/react": "^19.2.5",
 		"@types/react-dom": "^19.2.3",

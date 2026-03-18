@@ -1,7 +1,6 @@
 import express from "express";
-import cors from "cors";
 
-import z, { flattenError } from "zod";
+import z from "zod";
 import {
 	emailExists,
 	getAllUsers,
@@ -14,7 +13,6 @@ const router = express.Router();
 import { RouteError, tryCatch } from "../lib/utils/tryCatch";
 import { createNewUser, hashPassword } from "../lib/utils/users";
 import { validateInput } from "../lib/utils/zod";
-import strict from "node:assert/strict";
 import { requireRole } from "../middlewares/auth";
 
 // /user => GET => Get all users
@@ -35,6 +33,22 @@ router.get(
 		} else {
 			throw new RouteError("No Users Found", 404);
 		}
+	}),
+);
+
+// /user/me => GET => Get logged in user profile
+router.get(
+	"/me",
+	requireRole(["user", "host"]),
+	tryCatch(async (req, res) => {
+		if (!req.user) {
+			throw new RouteError("Unauthorized", 401);
+		}
+
+		return res.json({
+			status: "success",
+			data: req.user,
+		});
 	}),
 );
 
@@ -114,7 +128,7 @@ router.post("/login", tryCatch(async (req, res) => {
 	res.json({ status: "success" });
 }));
 
-router.post("/logout", tryCatch(async (req, res) => {
+router.post("/logout", tryCatch(async (_req, res) => {
 	res.clearCookie("token", {
 		httpOnly: true,
 		secure: false,

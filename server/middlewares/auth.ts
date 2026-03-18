@@ -1,7 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { UserWithoutPassword } from "../db/schema";
 import { RouteError } from "../lib/utils/tryCatch";
-import { getAuthUser } from "../lib/utils/users";
 import { getUserByEmail } from "../lib/utils/users";
 import jwt from "jsonwebtoken";
 import { env } from "../lib/utils/env";
@@ -12,7 +10,6 @@ type Payload = {
 
 export function requireRole(allowedRoles: Array<"user" | "host">) {
 	return async (req: Request, res: Response, next: NextFunction) => {
-		next();
 		try {
 			const token = req.cookies.token;
 			if (!token) throw new RouteError("No Auth Cookie", 401);

@@ -26,3 +26,4 @@ dist-ssr
 temp
 .env
 drizzle
+**/routeTree.gen.ts
