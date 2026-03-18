@@ -13,7 +13,7 @@ const router = express.Router();
 
 import { RouteError, tryCatch } from "../lib/utils/tryCatch";
 import { createNewUser, hashPassword } from "../lib/utils/users";
-import { validateTypes } from "../lib/utils/zod";
+import { validateInput } from "../lib/utils/zod";
 import strict from "node:assert/strict";
 import { requireRole } from "../middlewares/auth";
 
@@ -41,15 +41,13 @@ router.get(
 // /user/:id => GET => Get user by ID
 router.get(
 	"/:id",
+
 	tryCatch(async (req, res) => {
 		const userid = parseInt(req.params.id as string, 10);
 		const user = await getUserById(userid);
 
 		if (user) {
-			return res.json({
-				status: "success",
-				data: user,
-			});
+			return res.json({ status: "success", data: user });
 		} else {
 			throw new RouteError("User not found", 404);
 		}
@@ -70,7 +68,7 @@ router.post(
 			age: z.coerce.number().min(0).max(120),
 		});
 
-		const parsed = validateTypes(signupSchema, newUserBody);
+		const parsed = validateInput(signupSchema, newUserBody);
 
 		// 2. Check if user exists
 		const userExists = await emailExists(parsed.email);
@@ -102,9 +100,10 @@ router.post("/login", tryCatch(async (req, res) => {
 		password: z.string().min(6),
 	});
 
-	const parsed = validateTypes(loginSchema, loginBody);
+	const parsed = validateInput(loginSchema, loginBody);
 
 	const jwtToken = await loginUser(parsed.email, parsed.password);
+	console.log(jwtToken)
 
 	res.cookie("token", jwtToken, {
 		httpOnly: true,
@@ -112,6 +111,15 @@ router.post("/login", tryCatch(async (req, res) => {
 		sameSite: "lax",
 	});
 
+	res.json({ status: "success" });
+}));
+
+router.post("/logout", tryCatch(async (req, res) => {
+	res.clearCookie("token", {
+		httpOnly: true,
+		secure: false,
+		sameSite: "lax",
+	});
 	res.json({ status: "success" });
 }));
 

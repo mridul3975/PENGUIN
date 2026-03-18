@@ -1,0 +1,46 @@
+import { PaginationControls } from "@/components/custom/Pagination";
+import {
+	Card,
+	CardContent,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+
+import { Input } from "@/components/ui/input";
+import { useEvents } from "@/hooks/api/use-event";
+import { EventComponent } from "./EventComponent";
+
+export function GetEventByGenre() {
+	const { getByGenre } = useEvents();
+	const { data, params } = getByGenre;
+
+	return (
+		<Card>
+			<CardHeader>
+				<CardTitle>Events By Genre</CardTitle>
+			</CardHeader>
+			<CardContent className="flex flex-col gap-4 min-w-full min-h-5">
+				<Input
+					type="text"
+					placeholder="Event Genre"
+					value={params.genre ?? ""}
+					onChange={(e) => params.setGenre(e.target.value)}
+				/>
+				<PaginationControls
+					page={params.page}
+					limit={params.limit}
+					setPage={params.setPage}
+					setLimit={params.setLimit}
+				/>
+			</CardContent>
+			<CardFooter>
+				<CardFooter className="flex flex-col gap-4 min-w-full">
+					{data?.map((event) => (
+						<EventComponent key={event.id} event={event} />
+					))}
+				</CardFooter>
+			</CardFooter>
+		</Card>
+	);
+}

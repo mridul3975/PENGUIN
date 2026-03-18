@@ -12,7 +12,7 @@ import {
 	searchEventByName,
 } from "../lib/utils/events";
 import { RouteError, tryCatch } from "../lib/utils/tryCatch";
-import { validateTypes } from "../lib/utils/zod";
+import { validateInput } from "../lib/utils/zod";
 import { requireRole } from "../middlewares/auth";
 
 const router = express.Router();
@@ -21,12 +21,15 @@ const router = express.Router();
 router.get(
 	"/",
 	tryCatch(async (req, res) => {
-		const page = req.query.page ? parseInt(req.query.page as string, 10) : 1;
-		const pageSize = req.query.pageSize
-			? parseInt(req.query.pageSize as string)
-			: 10;
+		const query = req.query;
+		const schema = z.object({
+			page: z.coerce.number().default(1),
+			limit: z.coerce.number().default(10),
+		});
 
-		const events = await getAllEvents(page, pageSize);
+		const { page, limit } = validateInput(schema, query);
+
+		const events = await getAllEvents(page, limit);
 		if (events) {
 			return res.json({
 				status: "success",
@@ -39,12 +42,15 @@ router.get(
 );
 
 // User/host => GET => Get event by event id
-router.get("/byID", requireRole(["host", "user"]), async (req, res) => {
-	if (!req.query.eventid) {
-		throw new RouteError("Event ID is required", 400);
-	};
-	const eventID = parseInt(req.query.eventid as string, 10);
-	const event = await searchEvent(eventID);
+router.get("/:id", requireRole(["host", "user"]), async (req, res) => {
+	const params = req.params;
+	const paramSchema = z.object({
+		id: z.string().transform((val) => parseInt(val, 10)),
+	});
+	const { id } = validateInput(paramSchema, params);
+
+	const event = await searchEvent(id);
+
 	if (event) {
 		return res.json({
 			status: "success",
@@ -56,11 +62,16 @@ router.get("/byID", requireRole(["host", "user"]), async (req, res) => {
 });
 
 // User/Admin/host => GET => Get event by event genre
-router.get("/", requireRole(["host", "user"]), async (req, res) => {
-	const eventgenre: string = req.query.genre
-		? (req.query.genre as string)
-		: "1";
-	const event = await searchEventBygenre(eventgenre);
+router.get("/genre/:genre", requireRole(["host", "user"]), async (req, res) => {
+	const schema = z.object({
+		page: z.coerce.number().default(1),
+		limit: z.coerce.number().default(10),
+	});
+	const query = req.query;
+	const { page, limit } = validateInput(schema, query);
+	const eventgenre = (req.params.genre as string) || "1"; // fallback to "1"
+	const event = await searchEventBygenre(eventgenre, page, limit);
+
 	if (event) {
 		return res.json({
 			status: "success",
@@ -72,11 +83,9 @@ router.get("/", requireRole(["host", "user"]), async (req, res) => {
 });
 
 //user/Host => Get event by title
-router.get("/", requireRole(["host", "user"]), async (req, res) => {
-	const eventTitle: string = req.query.title
-		? (req.query.title as string)
-		: "1";
-	const event = await searchEventByName(eventTitle);
+router.get("/name/:name", requireRole(["host", "user"]), async (req, res) => {
+	const eventName: string = (req.params.name as string) || "1";
+	const event = await searchEventByName(eventName);
 	if (event) {
 		return res.json({
 			status: "success",
@@ -97,7 +106,7 @@ router.delete<{ id: string }>(
 		const paramSchema = z.object({
 			id: z.string().transform((val) => parseInt(val, 10)),
 		});
-		const validatedParams = validateTypes(paramSchema, params);
+		const validatedParams = validateInput(paramSchema, params);
 
 		// main logic
 		const eventID = validatedParams.id;
@@ -127,7 +136,7 @@ router.post(
 			genre: z.string().min(3).max(50),
 			tickets: z.coerce.number(),
 		});
-		const parsedBody = validateTypes(bodySchema, body);
+		const parsedBody = validateInput(bodySchema, body);
 		const hostId = req.user.id;
 
 		const result = await newEvent({

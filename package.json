@@ -1,8 +1,13 @@
 {
-  "dependencies": {
-    "@radix-ui/react-slot": "^1.2.4"
-  },
-  "devDependencies": {
-    "@biomejs/biome": "2.4.0"
-  }
+	"scripts": {
+		"client:dev": "bun run --cwd client dev",
+		"server:dev": "bun run --cwd server dev"
+	},
+	"dependencies": {
+		"@radix-ui/react-slot": "^1.2.4",
+		"@tanstack/router-vite-plugin": "^1.166.13"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.0"
+	}
 }

@@ -1,0 +1,244 @@
+import { useCallback, useEffect, useState } from "react";
+import { toast } from "sonner";
+import { apiClient } from "@/lib/api-client";
+
+export type EventSuccessData = {
+	id: number;
+	title: string;
+	price: number;
+	genre: string;
+	hostid: number;
+	totaltickets: number;
+};
+
+export type EventSuccessresponse =
+	| {
+			status: "success";
+			data: EventSuccessData[];
+	  }
+	| {
+			status: "error";
+			message: string;
+			error: {
+				data: Record<string, string>;
+				type: string;
+			};
+	  };
+
+type ApiResponse<T> = {
+	status: string;
+	data: T;
+};
+
+export function useEvents() {
+	return {
+		getAllEvents: useGetEvents(),
+		getById: useGetEventById(),
+		getByGenre: useGetEventByGenre(),
+		getByName: useGetEventByName(),
+	};
+}
+
+export function useGetEvents() {
+	const [data, setData] = useState<null | EventSuccessData[]>(null);
+	const [page, setPage] = useState(1);
+	const [limit, setLimit] = useState(5);
+	const [isLoading, setIsLoading] = useState(false);
+
+	const fetchEvents = useCallback(async () => {
+		setIsLoading(true);
+		const query = new URLSearchParams({
+			page: page.toString(),
+			limit: limit.toString(),
+		});
+
+		const result = await apiClient(`/event?${query}`);
+		const parsedResult = (await result.json()) as ApiResponse<
+			EventSuccessData[]
+		>;
+		setData(Array.isArray(parsedResult.data) ? parsedResult.data : []);
+		setIsLoading(false);
+		return parsedResult.data;
+	}, [page, limit]);
+
+	useEffect(() => {
+		fetchEvents();
+	}, [fetchEvents]);
+
+	return {
+		data,
+		refetch: fetchEvents,
+		isLoading,
+		params: {
+			page,
+			limit,
+			setPage,
+			setLimit,
+		},
+	};
+}
+
+export function useGetEventById() {
+	const [data, setData] = useState<null | EventSuccessData[]>(null);
+	const [id, setId] = useState<number | null>(null);
+	const [isLoading, setIsLoading] = useState(false);
+	const [page, setPage] = useState(1);
+	const [limit, setLimit] = useState(5);
+
+	const fetchEventById = useCallback(async () => {
+		if (!id) throw new Error("Event ID is required");
+		setIsLoading(true);
+		const query = new URLSearchParams({
+			page: page.toString(),
+			limit: limit.toString(),
+		});
+		const result = await apiClient(`/event/${id}${query}`);
+		const parsedResult = (await result.json()) as ApiResponse<
+			EventSuccessData[]
+		>;
+		setData(Array.isArray(parsedResult.data) ? parsedResult.data : []);
+		setIsLoading(false);
+		return parsedResult.data;
+	}, [page, limit, id]);
+
+	useEffect(() => {
+		if (id !== null) {
+			fetchEventById();
+		}
+	}, [fetchEventById, id]);
+
+	return {
+		data,
+		refetch: fetchEventById,
+		isLoading,
+		params: {
+			id,
+			setId,
+			page,
+			limit,
+			setPage,
+			setLimit,
+		},
+	};
+}
+
+export function useGetEventByGenre() {
+	const [data, setData] = useState<null | EventSuccessData[]>(null);
+	const [genre, setGenre] = useState<string>("");
+	const [isLoading, setIsLoading] = useState(false);
+	const [page, setPage] = useState(1);
+	const [limit, setLimit] = useState(5);
+
+	const fetchEventByGenre = useCallback(async () => {
+		if (!genre) throw new Error("Genre is required");
+		setIsLoading(true);
+		const query = new URLSearchParams({
+			page: page.toString(),
+			limit: limit.toString(),
+		});
+		const result = await apiClient(`/event/genre/${genre}?${query}`);
+		const parsedResult = (await result.json()) as ApiResponse<EventSuccessData>;
+		setData(Array.isArray(parsedResult.data) ? parsedResult.data : []);
+		if (!parsedResult.data) {
+			setData([]);
+			setIsLoading(false);
+			return null;
+		}
+		setIsLoading(false);
+		return parsedResult.data;
+	}, [genre, page, limit]);
+
+	useEffect(() => {
+		if (genre) {
+			fetchEventByGenre();
+		}
+	}, [fetchEventByGenre, genre]);
+
+	return {
+		data,
+		refetch: fetchEventByGenre,
+		isLoading,
+		params: {
+			genre,
+			setGenre,
+			page,
+			setPage,
+			limit,
+			setLimit,
+		},
+	};
+}
+
+export function useGetEventByName() {
+	const [data, setData] = useState<null | EventSuccessData[]>(null);
+	const [name, setName] = useState<string>("");
+	const [isLoading, setIsLoading] = useState(false);
+	const [page, setPage] = useState(1);
+	const [limit, setLimit] = useState(5);
+
+	const fetchEventByName = useCallback(async () => {
+		if (!name) throw new Error("Event name is required");
+		setIsLoading(true);
+		const query = new URLSearchParams({
+			page: page.toString(),
+			limit: limit.toString(),
+		});
+		const result = await apiClient(`/event/name/${name}?${query}`);
+		const parsedResult = (await result.json()) as ApiResponse<EventSuccessData>;
+		setData(Array.isArray(parsedResult.data) ? parsedResult.data : []);
+		if (!parsedResult.data) {
+			setData([]);
+			setIsLoading(false);
+			return null;
+		}
+		setIsLoading(false);
+		return parsedResult.data;
+	}, [name, page, limit]);
+
+	useEffect(() => {
+		if (name) {
+			fetchEventByName();
+		}
+	}, [fetchEventByName, name]);
+
+	return {
+		data,
+		refetch: fetchEventByName,
+		isLoading,
+		params: {
+			name,
+			setName,
+			page,
+			limit,
+			setPage,
+			setLimit,
+		},
+	};
+}
+
+export function useCreateEvent() {
+	const [data, setData] = useState<null | EventSuccessData[]>(null);
+	const [isLoading, setIsLoading] = useState(false);
+
+	async function execute(input: EventSuccessData) {
+		setIsLoading(false);
+		const result = await apiClient(`/new`, {
+			method: "POST",
+			body: JSON.stringify(input),
+		});
+		const parsedResult = (await result.json()) as EventSuccessresponse;
+		if (parsedResult.status === "error") {
+			setData(null);
+			setIsLoading(false);
+			toast.error(parsedResult.message);
+			throw new Error(parsedResult.message);
+		}
+		setData(parsedResult.data ? parsedResult.data : null);
+	}
+
+	return {
+		data,
+		isLoading,
+		execute,
+	};
+}

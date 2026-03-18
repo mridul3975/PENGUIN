@@ -152,3 +152,4 @@ export async function getAuthUser(authHead: string) {
 	const user = await getUserByEmail(decode.email);
 	return user;
 }
+

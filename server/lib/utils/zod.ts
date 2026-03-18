@@ -1,7 +1,7 @@
 import type { ZodObject, ZodRawShape, z } from "zod";
 import { RouteError } from "./tryCatch";
 
-export function validateTypes<T extends ZodRawShape>(
+export function validateInput<T extends ZodRawShape>(
 	schema: ZodObject<T>,
 	body: unknown,
 ): z.infer<ZodObject<T>> {

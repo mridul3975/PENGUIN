@@ -1,24 +1,17 @@
 import { and, eq } from "drizzle-orm";
 import db from "../../db";
-import { bookingTable, eventTable, paymentTable, usersTable } from "../../db/schema";
+import { bookingTable, eventTable, paymentTable } from "../../db/schema";
 import { emailExists } from "./users";
-import { requireRole } from "../../middlewares/auth";
 
 // for users
-export async function getAllEvents(page: number = 1, pageSize: number = 2) {
-	const offset = (page - 1) * pageSize;
+export async function getAllEvents(page: number = 1, limit: number = 10) {
+	const offset = (page - 1) * limit;
 	const result = await db
 		.select()
 		.from(eventTable)
-		.limit(pageSize)
+		.limit(limit)
 		.offset(offset);
 	return result;
-}
-
-//for hosts
-export async function hostExists(email: string, plainPassword: string) {
-	//host exists?
-	const hostfromDB = await emailExists(email);
 }
 
 // New Event
@@ -44,33 +37,39 @@ export async function newEvent(eventdata: {
 }
 
 //Search Event by id
-export async function searchEvent(eventid: number) {
+export async function searchEvent(eventid: number, page: number = 1, limit: number = 10) {
+	const offset = (page - 1) * limit;
 	const result = await db
 		.select()
 		.from(eventTable)
 		.where(eq(eventTable.eventid, eventid))
-		.limit(1);
-	return result[0];
+		.limit(limit)
+		.offset(offset);
+	return result;
 }
 
 //Search Event by name
-export async function searchEventByName(name: string) {
+export async function searchEventByName(name: string, page: number = 1, limit: number = 10) {
+	const offset = (page - 1) * limit;
 	const result = await db
 		.select()
 		.from(eventTable)
 		.where(eq(eventTable.title, name))
-		.limit(1);
-	return result[0];
+		.limit(limit)
+		.offset(offset);
+	return result;
 }
 
 //
-export async function searchEventBygenre(genre: string) {
+export async function searchEventBygenre(genre: string, page = 1, limit = 10) {
+	const offset = (page - 1) * limit;
 	const result = await db
 		.select()
 		.from(eventTable)
 		.where(eq(eventTable.genre, genre))
-		.limit(1);
-	return result[0];
+		.limit(limit)
+		.offset(offset);
+	return result;
 }
 
 // Delete Event
@@ -138,7 +137,7 @@ export async function makepayment(paymentdata: {
 				)
 			).limit(1);
 
-		if (bookingexists.length == 0) throw new Error("Booking not found");
+		if (bookingexists.length === 0) throw new Error("Booking not found");
 		const bookingid = bookingexists[0].serialid;
 
 		//check if payments already exists for this

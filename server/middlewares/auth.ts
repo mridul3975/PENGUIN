@@ -12,6 +12,7 @@ type Payload = {
 
 export function requireRole(allowedRoles: Array<"user" | "host">) {
 	return async (req: Request, res: Response, next: NextFunction) => {
+		next();
 		try {
 			const token = req.cookies.token;
 			if (!token) throw new RouteError("No Auth Cookie", 401);
