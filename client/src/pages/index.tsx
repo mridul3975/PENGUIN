@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/api/use-auth";
-import AuthComponent from "./auth";
-import EventsComponent from "./events";
+import AuthComponent from "../routes/-comp/AuthComponent";
+import EventsComponent from "../routes/-comp/EventsComponent";
 
 export default function Home() {
 	const { logout } = useAuth();

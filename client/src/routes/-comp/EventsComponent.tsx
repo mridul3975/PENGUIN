@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { GetAllEvent } from "./components/GetAllEvents";
-import { GetEventByGenre } from "./components/GetEventByGenre";
-import { GetEventById } from "./components/GetEventById";
-import { GetEventByName } from "./components/GetEventByName";
+import { GetAllEvent } from "./GetAllEvents";
+import { GetEventByGenre } from "./GetEventByGenre";
+import { GetEventById } from "./GetEventById";
+import { GetEventByName } from "./GetEventByName";
 
-export default function EventsPage() {
+export default function EventsComponent() {
 	const [activeFilter, setActiveFilter] = useState("all");
 
 	return (
