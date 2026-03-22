@@ -6,11 +6,7 @@ import { emailExists } from "./users";
 // for users
 export async function getAllEvents(page: number = 1, limit: number = 10) {
 	const offset = (page - 1) * limit;
-	const result = await db
-		.select()
-		.from(eventTable)
-		.limit(limit)
-		.offset(offset);
+	const result = await db.select().from(eventTable).limit(limit).offset(offset);
 	return result;
 }
 
@@ -37,7 +33,11 @@ export async function newEvent(eventdata: {
 }
 
 //Search Event by id
-export async function searchEvent(eventid: number, page: number = 1, limit: number = 10) {
+export async function searchEvent(
+	eventid: number,
+	page: number = 1,
+	limit: number = 10,
+) {
 	const offset = (page - 1) * limit;
 	const result = await db
 		.select()
@@ -49,7 +49,11 @@ export async function searchEvent(eventid: number, page: number = 1, limit: numb
 }
 
 //Search Event by name
-export async function searchEventByName(name: string, page: number = 1, limit: number = 10) {
+export async function searchEventByName(
+	name: string,
+	page: number = 1,
+	limit: number = 10,
+) {
 	const offset = (page - 1) * limit;
 	const result = await db
 		.select()
@@ -82,10 +86,13 @@ export async function deleteEvent(eventid: number) {
 }
 
 //Book Event
-export async function bookEvent(bookingData: {
-	eventid: number;
-	ticketcount: number;
-}, userid: number) {
+export async function bookEvent(
+	bookingData: {
+		eventid: number;
+		ticketcount: number;
+	},
+	userid: number,
+) {
 	return db.transaction(async (tx) => {
 		// Get the event
 		const [event] = await tx
@@ -98,7 +105,6 @@ export async function bookEvent(bookingData: {
 		if (event.totaltickets < bookingData.ticketcount) {
 			throw new Error("Not enough tickets available");
 		}
-
 
 		// Insert booking
 		const result = await tx.insert(bookingTable).values({
@@ -119,12 +125,14 @@ export async function bookEvent(bookingData: {
 }
 
 //Payment
-export async function makepayment(paymentdata: {
-	amount: number;
-	method: string;
-}, userid: number) {
+export async function makepayment(
+	paymentdata: {
+		amount: number;
+		method: string;
+	},
+	userid: number,
+) {
 	return db.transaction(async (tx) => {
-
 		//find pendin booking and if it exists
 		//verify if booking exists
 		const bookingexists = await tx
@@ -133,9 +141,10 @@ export async function makepayment(paymentdata: {
 			.where(
 				and(
 					eq(bookingTable.userid, userid),
-					eq(bookingTable.status, "PENDING")
-				)
-			).limit(1);
+					eq(bookingTable.status, "PENDING"),
+				),
+			)
+			.limit(1);
 
 		if (bookingexists.length === 0) throw new Error("Booking not found");
 		const bookingid = bookingexists[0].serialid;

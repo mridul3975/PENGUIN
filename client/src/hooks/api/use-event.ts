@@ -3,7 +3,7 @@ import { toast } from "sonner";
 import { apiClient } from "@/lib/api-client";
 
 export type EventSuccessData = {
-	id: number;
+	eventid: number;
 	title: string;
 	price: number;
 	genre: string;
@@ -14,7 +14,7 @@ export type EventSuccessData = {
 export type EventSuccessresponse =
 	| {
 			status: "success";
-			data: EventSuccessData[];
+			data: EventSuccessData;
 	  }
 	| {
 			status: "error";
@@ -24,6 +24,13 @@ export type EventSuccessresponse =
 				type: string;
 			};
 	  };
+
+export type CreateEventInput = {
+	title: string;
+	price: number;
+	genre: string;
+	tickets: number;
+};
 
 type ApiResponse<T> = {
 	status: string;
@@ -217,23 +224,27 @@ export function useGetEventByName() {
 }
 
 export function useCreateEvent() {
-	const [data, setData] = useState<null | EventSuccessData[]>(null);
+	const [data, setData] = useState<null | EventSuccessData>(null);
 	const [isLoading, setIsLoading] = useState(false);
 
-	async function execute(input: EventSuccessData) {
-		setIsLoading(false);
-		const result = await apiClient(`/new`, {
-			method: "POST",
-			body: JSON.stringify(input),
-		});
-		const parsedResult = (await result.json()) as EventSuccessresponse;
-		if (parsedResult.status === "error") {
-			setData(null);
+	async function execute(input: CreateEventInput) {
+		setIsLoading(true);
+		try {
+			const result = await apiClient(`/event/new`, {
+				method: "POST",
+				body: JSON.stringify(input),
+			});
+			const parsedResult = (await result.json()) as EventSuccessresponse;
+			if (parsedResult.status === "error") {
+				setData(null);
+				toast.error(parsedResult.message);
+				throw new Error(parsedResult.message);
+			}
+			setData(parsedResult.data ? parsedResult.data : null);
+			return parsedResult.data;
+		} finally {
 			setIsLoading(false);
-			toast.error(parsedResult.message);
-			throw new Error(parsedResult.message);
 		}
-		setData(parsedResult.data ? parsedResult.data : null);
 	}
 
 	return {

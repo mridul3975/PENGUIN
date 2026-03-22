@@ -46,7 +46,7 @@ export function GetEventById() {
 			<Carousel>
 				<CarouselContent>
 					{data?.map((event) => (
-						<CarouselItem key={event.id}>
+						<CarouselItem key={event.eventid}>
 							<EventComponent event={event} />
 						</CarouselItem>
 					))}

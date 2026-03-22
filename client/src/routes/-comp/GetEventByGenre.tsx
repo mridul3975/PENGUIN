@@ -37,7 +37,7 @@ export function GetEventByGenre() {
 			<CardFooter>
 				<CardFooter className="flex flex-col gap-4 min-w-full">
 					{data?.map((event) => (
-						<EventComponent key={event.id} event={event} />
+						<EventComponent key={event.eventid} event={event} />
 					))}
 				</CardFooter>
 			</CardFooter>

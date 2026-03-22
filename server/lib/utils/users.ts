@@ -72,7 +72,9 @@ export async function getUserById(userId: number) {
 		.where(eq(usersTable.id, userId))
 		.limit(1);
 
-	return result[0] ?? { id: userId, name: "", email: "", age: 0, role: "guest" };
+	return (
+		result[0] ?? { id: userId, name: "", email: "", age: 0, role: "guest" }
+	);
 }
 export async function getUserByEmail(email: string) {
 	const cleanEmail = email.toLowerCase().trim();
@@ -152,4 +154,3 @@ export async function getAuthUser(authHead: string) {
 	const user = await getUserByEmail(decode.email);
 	return user;
 }
-

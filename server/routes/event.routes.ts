@@ -126,12 +126,12 @@ router.delete<{ id: string }>(
 // Admin/Host => POST => Post Event
 router.post(
 	"/new",
-	requireRole(["user"]),
+	requireRole(["user", "host"]),
 	tryCatch(async (req, res) => {
 		// validate input
 		const body = req.body;
 		const bodySchema = z.object({
-			title: z.string().min(3).max(100),
+			title: z.string().min(2).max(100),
 			price: z.coerce.number(),
 			genre: z.string().min(3).max(50),
 			tickets: z.coerce.number(),
@@ -159,22 +159,20 @@ router.post(
 
 router.post(
 	"/booking",
-	requireRole(["user"]),
-	tryCatch(
-		async (req, res) => {
-			const userId = req.user.id;
-			const { userid, eventid, ticketcount } = req.body;
+	requireRole(["user", "host"]),
+	tryCatch(async (req, res) => {
+		const userId = req.user.id;
+		const { userid, eventid, ticketcount } = req.body;
 
-			const result = await bookEvent({ eventid, ticketcount }, userId);
+		const result = await bookEvent({ eventid, ticketcount }, userId);
 
-			if (result) {
-				return res.json({
-					status: "success",
-					data: result,
-				});
-			}
-		},
-	),
+		if (result) {
+			return res.json({
+				status: "success",
+				data: result,
+			});
+		}
+	}),
 );
 
 //User => PAYMENT
@@ -195,5 +193,8 @@ router.post(
 		}
 	}),
 );
+
+//user => Create event
+
 
 export default router;

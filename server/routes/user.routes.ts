@@ -100,41 +100,49 @@ router.post(
 
 		const token = await loginUser(parsed.email, parsed.password);
 		// 4. Send Success
-		if (token) { return res.json({ status: "success", data: token, id: newUser.id }); } else {
+		if (token) {
+			return res.json({ status: "success", data: token, id: newUser.id });
+		} else {
 			throw new RouteError("Invalid token", 403);
 		}
 	}),
 );
 
 // /user/login => POST => Login for existing users
-router.post("/login", tryCatch(async (req, res) => {
-	const loginBody = req.body;
-	const loginSchema = z.object({
-		email: z.email(),
-		password: z.string().min(6),
-	});
+router.post(
+	"/login",
+	tryCatch(async (req, res) => {
+		const loginBody = req.body;
+		const loginSchema = z.object({
+			email: z.email(),
+			password: z.string().min(6),
+		});
 
-	const parsed = validateInput(loginSchema, loginBody);
+		const parsed = validateInput(loginSchema, loginBody);
 
-	const jwtToken = await loginUser(parsed.email, parsed.password);
-	console.log(jwtToken)
+		const jwtToken = await loginUser(parsed.email, parsed.password);
+		console.log(jwtToken);
 
-	res.cookie("token", jwtToken, {
-		httpOnly: true,
-		secure: false,
-		sameSite: "lax",
-	});
+		res.cookie("token", jwtToken, {
+			httpOnly: true,
+			secure: false,
+			sameSite: "lax",
+		});
 
-	res.json({ status: "success" });
-}));
+		res.json({ status: "success" });
+	}),
+);
 
-router.post("/logout", tryCatch(async (_req, res) => {
-	res.clearCookie("token", {
-		httpOnly: true,
-		secure: false,
-		sameSite: "lax",
-	});
-	res.json({ status: "success" });
-}));
+router.post(
+	"/logout",
+	tryCatch(async (_req, res) => {
+		res.clearCookie("token", {
+			httpOnly: true,
+			secure: false,
+			sameSite: "lax",
+		});
+		res.json({ status: "success" });
+	}),
+);
 
 export default router;

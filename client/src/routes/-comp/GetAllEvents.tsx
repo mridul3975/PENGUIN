@@ -40,7 +40,7 @@ export function GetAllEvent() {
 			</CardContent>
 			<CardFooter className="flex flex-col gap-4">
 				{data?.map((event) => (
-					<EventComponent key={event.id} event={event} />
+					<EventComponent key={event.eventid} event={event} />
 				))}
 			</CardFooter>
 		</Card>

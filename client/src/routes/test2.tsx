@@ -1,25 +1,22 @@
-import { useMe } from '@/hooks/api/use-auth'
-import { createFileRoute } from '@tanstack/react-router'
-import { useEffect } from 'react';
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useMe } from "@/hooks/api/use-auth";
 
-export const Route = createFileRoute('/test2')({
-  component: RouteComponent,
-})
+export const Route = createFileRoute("/test2")({
+	component: RouteComponent,
+});
 
 function RouteComponent() {
-  const me = useMe();
+	const me = useMe();
 
-  useEffect(
-    () => {
-      me.execute();
-    },
-    [me]
-  )
+	useEffect(() => {
+		me.execute();
+	}, [me]);
 
-  return (
-    <>
-      <h1>user data:</h1>
-      <pre>{JSON.stringify(me.data, null, 2)}</pre>
-    </>
-  )
+	return (
+		<>
+			<h1>user data:</h1>
+			<pre>{JSON.stringify(me.data, null, 2)}</pre>
+		</>
+	);
 }

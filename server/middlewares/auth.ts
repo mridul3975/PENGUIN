@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
-import { RouteError } from "../lib/utils/tryCatch";
-import { getUserByEmail } from "../lib/utils/users";
 import jwt from "jsonwebtoken";
 import { env } from "../lib/utils/env";
+import { RouteError } from "../lib/utils/tryCatch";
+import { getUserByEmail } from "../lib/utils/users";
 
 type Payload = {
 	email: string;
