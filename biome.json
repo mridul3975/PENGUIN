@@ -6,7 +6,15 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"includes": [
+			"**",
+			"!**/dist",
+			"!**/build",
+			"!**/coverage",
+			"!**/node_modules",
+			"!**/.next"
+		]
 	},
 	"formatter": {
 		"enabled": true,
@@ -36,5 +44,4 @@
 			}
 		}
 	}
-
 }

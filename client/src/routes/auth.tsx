@@ -6,7 +6,7 @@ export const Route = createFileRoute("/auth")({
 	beforeLoad: async () => {
 		try {
 			await fetchMe();
-			throw redirect({ to: "/test" });
+			throw redirect({ to: "/dashboard" });
 		} catch {
 			return;
 		}
@@ -22,9 +22,7 @@ function AuthRoute() {
 			<div className="flex flex-col items-center gap-3 text-center text-muted-foreground">
 				<p>Please login or signup to view events.</p>
 				<AuthComponent
-					onAuthSuccess={() => {
-						void navigate({ to: "/test" });
-					}}
+					onAuthSuccess={() => navigate({ to: "/dashboard" })}
 				/>
 			</div>
 		</div>

@@ -1,4 +1,4 @@
-import { Calendar, CheckCircle2, CircleDollarSign, Ticket } from "lucide-react";
+import { Calendar, CircleDollarSign, Ticket } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function DashboardStats({
@@ -12,6 +12,10 @@ export function DashboardStats({
 		  }
 		| undefined;
 }) {
+	const revenue = data?.totalRevenue;
+	const revenueLabel =
+		typeof revenue === "number" ? `$${revenue.toFixed(2)}` : "$0.00";
+
 	const stats = [
 		{
 			title: "Total Events",
@@ -25,7 +29,7 @@ export function DashboardStats({
 		},
 		{
 			title: "Total Revenue",
-			value: `$${data?.totalRevenue.toFixed(2) ?? "0.00"}`,
+			value: revenueLabel,
 			icon: <CircleDollarSign className="text-yellow-500" />,
 		},
 	];

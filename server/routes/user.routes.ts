@@ -101,7 +101,12 @@ router.post(
 		const token = await loginUser(parsed.email, parsed.password);
 		// 4. Send Success
 		if (token) {
-			return res.json({ status: "success", data: token, id: newUser.id });
+			res.cookie("token", token, {
+				httpOnly: true,
+				secure: false,
+				sameSite: "lax",
+			});
+			return res.json({ status: "success", id: newUser.id });
 		} else {
 			throw new RouteError("Invalid token", 403);
 		}

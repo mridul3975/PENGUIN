@@ -5,6 +5,7 @@ import {
 	bookEvent,
 	deleteEvent,
 	getAllEvents,
+	getStats,
 	makepayment,
 	newEvent,
 	searchEvent,
@@ -40,6 +41,24 @@ router.get(
 		}
 	}),
 );
+
+//event stats
+router.get(
+	"/stats",
+	requireRole(["host", "user"]),
+	tryCatch(async (req, res) => {
+		const stats = await getStats();
+		if (stats) {
+			return res.json({
+				status: "success",
+				data: stats,
+			});
+		} else {
+			throw new RouteError("No stats Found", 404);
+		}
+	}),
+);
+
 
 // User/host => GET => Get event by event id
 router.get("/:id", requireRole(["host", "user"]), async (req, res) => {
@@ -194,7 +213,6 @@ router.post(
 	}),
 );
 
-//user => Create event
 
 
 export default router;

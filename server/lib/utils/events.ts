@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, count, sum } from "drizzle-orm";
 import db from "../../db";
 import { bookingTable, eventTable, paymentTable } from "../../db/schema";
 import { emailExists } from "./users";
@@ -172,4 +172,20 @@ export async function makepayment(
 			.where(eq(bookingTable.serialid, bookingid));
 		return result;
 	});
+}
+
+//stats
+export async function getStats() {
+	const totalEvents = await db.select({ count: count() }).from(eventTable);
+	const totalTickets = await db.select({ sum: sum(bookingTable.ticketcount) }).from(bookingTable);
+	const totalRevenue = await db
+		.select({ sum: sum(paymentTable.amount) })
+		.from(paymentTable)
+		.where(eq(paymentTable.status, "SUCCESS"));
+
+	return {
+		totalEvents: Number(totalEvents[0].count),
+		totalTickets: Number(totalTickets[0].sum) || 0,
+		totalRevenue: Number(totalRevenue[0].sum) || 0,
+	};
 }
