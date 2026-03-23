@@ -11,10 +11,12 @@ import {
 } from "@/components/ui/card";
 import { useEvents } from "@/hooks/api/use-event";
 import { EventComponent } from "./EventComponent";
+import { useNavigate } from "@tanstack/react-router";
 
 export function GetAllEvent() {
 	const { getAllEvents } = useEvents();
 	const { data, refetch, params } = getAllEvents;
+	const navigate = useNavigate()
 
 	return (
 		<Card>
@@ -39,8 +41,12 @@ export function GetAllEvent() {
 				/>
 			</CardContent>
 			<CardFooter className="flex flex-col gap-4">
-				{data?.map((event) => (
-					<EventComponent key={event.eventid} event={event} />
+				{data?.map((event) => (<div key={event.eventid} className="flex items-center justify-between">
+					<EventComponent event={event} />
+					<Button onClick={() => navigate({ to: `/dashboard/event/${event.eventid}` })}>
+						View Details
+					</Button>
+				</div>
 				))}
 			</CardFooter>
 		</Card>

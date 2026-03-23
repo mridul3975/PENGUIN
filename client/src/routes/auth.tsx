@@ -21,9 +21,7 @@ function AuthRoute() {
 		<div className="flex min-h-screen items-center justify-center bg-background p-6">
 			<div className="flex flex-col items-center gap-3 text-center text-muted-foreground">
 				<p>Please login or signup to view events.</p>
-				<AuthComponent
-					onAuthSuccess={() => navigate({ to: "/dashboard" })}
-				/>
+				<AuthComponent onAuthSuccess={() => navigate({ to: "/dashboard" })} />
 			</div>
 		</div>
 	);
