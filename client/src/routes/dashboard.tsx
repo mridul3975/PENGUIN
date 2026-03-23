@@ -31,6 +31,7 @@ export const Route = createFileRoute("/dashboard")({
 		} catch {
 			stats = undefined;
 		}
+		return { me, stats } as DashboardData;
 
 	},
 	component: DashboardLayout,
