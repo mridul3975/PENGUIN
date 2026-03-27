@@ -10,6 +10,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { useEvents } from "@/hooks/api/use-event";
 import { EventComponent } from "./EventComponent";
+import { Button } from "@/components/ui/button";
+import { Link } from "@tanstack/react-router";
 
 export function GetEventByGenre() {
 	const { getByGenre } = useEvents();
@@ -35,9 +37,22 @@ export function GetEventByGenre() {
 				/>
 			</CardContent>
 			<CardFooter>
-				<CardFooter className="flex flex-col gap-4 min-w-full">
+				<CardFooter className="flex flex-col gap-4">
 					{data?.map((event) => (
-						<EventComponent key={event.eventid} event={event} />
+						<div
+							key={event.eventid}
+							className="flex items-center justify-between"
+						>
+							<EventComponent event={event} />
+							<Button asChild>
+								<Link
+									to="/event/$eventID"
+									params={{ eventID: String(event.eventid) }}
+								>
+									View Details
+								</Link>
+							</Button>
+						</div>
 					))}
 				</CardFooter>
 			</CardFooter>
