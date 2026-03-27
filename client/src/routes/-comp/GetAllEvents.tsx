@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { Loader } from "lucide-react";
 import { PaginationControls } from "@/components/custom/Pagination";
 import { Button } from "@/components/ui/button";
@@ -11,12 +12,10 @@ import {
 } from "@/components/ui/card";
 import { useEvents } from "@/hooks/api/use-event";
 import { EventComponent } from "./EventComponent";
-import { useNavigate } from "@tanstack/react-router";
 
 export function GetAllEvent() {
 	const { getAllEvents } = useEvents();
 	const { data, refetch, params } = getAllEvents;
-	const navigate = useNavigate()
 
 	return (
 		<Card>
@@ -41,12 +40,21 @@ export function GetAllEvent() {
 				/>
 			</CardContent>
 			<CardFooter className="flex flex-col gap-4">
-				{data?.map((event) => (<div key={event.eventid} className="flex items-center justify-between">
-					<EventComponent event={event} />
-					<Button onClick={() => navigate({ to: `/dashboard/event/${event.eventid}` })}>
-						View Details
-					</Button>
-				</div>
+				{data?.map((event) => (
+					<div
+						key={event.eventid}
+						className="flex items-center justify-between"
+					>
+						<EventComponent event={event} />
+						<Button asChild>
+							<Link
+								to="/event/$eventId"
+								params={{ eventId: String(event.eventid) }}
+							>
+								View Details
+							</Link>
+						</Button>
+					</div>
 				))}
 			</CardFooter>
 		</Card>
