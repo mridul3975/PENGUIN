@@ -14,7 +14,7 @@ export const Route = createFileRoute('/event/$eventID')({
 
 function EventDetailsPage() {
     const { eventID } = Route.useParams();
-    const navigate = useNavigate({ from: "/dashboard/event/$eventId" });
+    const navigate = useNavigate({ from: "/event/$eventID" });
     const [event, setEvent] = useState<EventSuccessData | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

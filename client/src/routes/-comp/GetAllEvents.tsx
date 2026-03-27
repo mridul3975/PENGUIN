@@ -48,8 +48,8 @@ export function GetAllEvent() {
 						<EventComponent event={event} />
 						<Button asChild>
 							<Link
-								to="/event/$eventId"
-								params={{ eventId: String(event.eventid) }}
+								to="/event/$eventID"
+								params={{ eventID: String(event.eventid) }}
 							>
 								View Details
 							</Link>
