@@ -12,6 +12,7 @@ import { useEvents } from "@/hooks/api/use-event";
 import { EventComponent } from "./EventComponent";
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
+import { DeleteEventComponent } from "./buttons/delete_event";
 
 export function GetEventByGenre() {
 	const { getByGenre } = useEvents();
@@ -51,6 +52,9 @@ export function GetEventByGenre() {
 								>
 									View Details
 								</Link>
+							</Button>
+							<Button>
+								<DeleteEventComponent eventId={event.eventid} />
 							</Button>
 						</div>
 					))}

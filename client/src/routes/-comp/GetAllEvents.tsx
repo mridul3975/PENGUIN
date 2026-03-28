@@ -57,7 +57,6 @@ export function GetAllEvent() {
 						</Button>
 						<Button>
 							<DeleteEventComponent eventId={event.eventid} />
-							Delete Event
 
 						</Button>
 					</div>
