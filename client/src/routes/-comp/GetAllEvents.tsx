@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/card";
 import { useEvents } from "@/hooks/api/use-event";
 import { EventComponent } from "./EventComponent";
+import { DeleteEventComponent } from "./buttons/delete_event";
 
 export function GetAllEvent() {
 	const { getAllEvents } = useEvents();
@@ -53,6 +54,11 @@ export function GetAllEvent() {
 							>
 								View Details
 							</Link>
+						</Button>
+						<Button>
+							<DeleteEventComponent eventId={event.eventid} />
+							Delete Event
+
 						</Button>
 					</div>
 				))}

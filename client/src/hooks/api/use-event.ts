@@ -13,17 +13,17 @@ export type EventSuccessData = {
 
 export type EventSuccessresponse =
 	| {
-			status: "success";
-			data: EventSuccessData;
-	  }
+		status: "success";
+		data: EventSuccessData;
+	}
 	| {
-			status: "error";
-			message: string;
-			error: {
-				data: Record<string, string>;
-				type: string;
-			};
-	  };
+		status: "error";
+		message: string;
+		error: {
+			data: Record<string, string>;
+			type: string;
+		};
+	};
 
 export type CreateEventInput = {
 	title: string;
@@ -249,6 +249,33 @@ export function useCreateEvent() {
 
 	return {
 		data,
+		isLoading,
+		execute,
+	};
+}
+
+export function useDeleteEvent() {
+	const [isLoading, setIsLoading] = useState(false);
+
+	async function execute(eventId: number) {
+		setIsLoading(true);
+		try {
+			const result = await apiClient(`/event/${eventId}`, {
+				method: "DELETE",
+				body: JSON.stringify({ eventId }),
+			});
+			const parsedResult = (await result.json()) as ApiResponse<null>;
+			if (parsedResult.status === "error") {
+				toast.error(parsedResult.data as unknown as string);
+				throw new Error(parsedResult.data as unknown as string);
+			}
+			toast.success("Event deleted successfully");
+		} finally {
+			setIsLoading(false);
+		}
+	}
+
+	return {
 		isLoading,
 		execute,
 	};
