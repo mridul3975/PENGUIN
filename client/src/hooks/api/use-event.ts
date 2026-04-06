@@ -13,17 +13,17 @@ export type EventSuccessData = {
 
 export type EventSuccessresponse =
 	| {
-			status: "success";
-			data: EventSuccessData;
-	  }
+		status: "success";
+		data: EventSuccessData;
+	}
 	| {
-			status: "error";
-			message: string;
-			error: {
-				data: Record<string, string>;
-				type: string;
-			};
-	  };
+		status: "error";
+		message: string;
+		error: {
+			data: Record<string, string>;
+			type: string;
+		};
+	};
 
 export type CreateEventInput = {
 	title: string;
@@ -285,18 +285,34 @@ export function useBookEvent() {
 	const [isLoading, setIsLoading] = useState(false);
 
 	async function execute(eventId: number, tickets: number) {
+		if (tickets < 1) {
+			toast.error("Ticket count must be at least 1");
+			throw new Error("Ticket count must be at least 1");
+		}
+
 		setIsLoading(true);
 		try {
 			const result = await apiClient(`/event/booking`, {
 				method: "POST",
 				body: JSON.stringify({ eventid: eventId, ticketcount: tickets }),
 			});
-			const parsedResult = (await result.json()) as ApiResponse<null>;
-			if (parsedResult.status === "error") {
-				toast.error(parsedResult.data as unknown as string);
-				throw new Error(parsedResult.data as unknown as string);
+			const parsedResult = (await result.json()) as
+				| ApiResponse<unknown>
+				| { status: "error"; message?: string };
+
+			if (!result.ok || parsedResult.status === "error") {
+				const message =
+					"message" in parsedResult
+						? (parsedResult.message ?? "Booking failed")
+						: "Booking failed";
+				toast.error(message);
+				throw new Error(message);
 			}
 			toast.success("Event booked successfully");
+			if ("data" in parsedResult) {
+				return parsedResult.data;
+			}
+			return null;
 		} finally {
 			setIsLoading(false);
 		}
