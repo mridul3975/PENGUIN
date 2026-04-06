@@ -99,6 +99,10 @@ export async function deleteEvent(eventid: number, hostId: number) {
 	return result;
 }
 
+export async function getMyEvents(hostId: number) {
+	return db.select().from(eventTable).where(eq(eventTable.hostid, hostId));
+}
+
 //Book Event
 export async function bookEvent(
 	bookingData: {

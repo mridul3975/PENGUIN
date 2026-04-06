@@ -4,6 +4,7 @@ import {
 	bookEvent,
 	deleteEvent,
 	getAllEvents,
+	getMyEvents,
 	getStats,
 	makepayment,
 	newEvent,
@@ -55,6 +56,18 @@ router.get(
 		} else {
 			throw new RouteError("No stats Found", 404);
 		}
+	}),
+);
+
+router.get(
+	"/mine",
+	requireRole(["host", "user"]),
+	tryCatch(async (req, res) => {
+		const events = await getMyEvents(req.user.id);
+		return res.json({
+			status: "success",
+			data: events,
+		});
 	}),
 );
 
