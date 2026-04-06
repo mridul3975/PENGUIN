@@ -125,7 +125,7 @@ export async function createNewUser(userData: {
 	name: string;
 	email: string;
 	password: string;
-	age: number;
+	age?: number;
 }) {
 	const cleanEmail = userData.email.toLowerCase().trim();
 	const [newUser] = await db
@@ -135,15 +135,14 @@ export async function createNewUser(userData: {
 			name: userData.name,
 			email: cleanEmail,
 			password: userData.password,
-			age: userData.age,
+			age: userData.age ?? 0,
 		})
 		.returning();
 	return newUser;
 }
 
 export async function getAuthUser(authHead: string) {
-	const token =
-		authHead && authHead.startsWith("Bearer") ? authHead.split(" ")[1] : null;
+	const token = authHead?.startsWith("Bearer") ? authHead.split(" ")[1] : null;
 
 	if (!token || token.split(".").length !== 3) {
 		console.error("Invalid token format:", token);

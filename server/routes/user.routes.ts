@@ -15,6 +15,18 @@ import { createNewUser, hashPassword } from "../lib/utils/users";
 import { validateInput } from "../lib/utils/zod";
 import { requireRole } from "../middlewares/auth";
 
+const signupSchema = z.object({
+	name: z.string().trim().min(1),
+	email: z.email(),
+	password: z.string().min(6),
+	age: z.coerce.number().min(0).max(120).optional().default(0),
+});
+
+const loginSchema = z.object({
+	email: z.email(),
+	password: z.string().min(6),
+});
+
 // /user => GET => Get all users
 router.get(
 	"/",
@@ -72,17 +84,7 @@ router.get(
 router.post(
 	"/signup",
 	tryCatch(async (req, res) => {
-		const newUserBody = req.body;
-
-		// 1. Validate input (Consider moving UserSchema outside the handler)
-		const signupSchema = z.object({
-			name: z.string().min(1),
-			email: z.email(),
-			password: z.string().min(6),
-			age: z.coerce.number().min(0).max(120),
-		});
-
-		const parsed = validateInput(signupSchema, newUserBody);
+		const parsed = validateInput(signupSchema, req.body);
 
 		// 2. Check if user exists
 		const userExists = await emailExists(parsed.email);
@@ -99,14 +101,15 @@ router.post(
 		});
 
 		const token = await loginUser(parsed.email, parsed.password);
-		// 4. Send Success
+		const { password: _password, ...safeUser } = newUser;
+
 		if (token) {
 			res.cookie("token", token, {
 				httpOnly: true,
 				secure: false,
 				sameSite: "lax",
 			});
-			return res.json({ status: "success", id: newUser.id });
+			return res.json({ status: "success", data: safeUser });
 		} else {
 			throw new RouteError("Invalid token", 403);
 		}
@@ -118,10 +121,6 @@ router.post(
 	"/login",
 	tryCatch(async (req, res) => {
 		const loginBody = req.body;
-		const loginSchema = z.object({
-			email: z.email(),
-			password: z.string().min(6),
-		});
 
 		const parsed = validateInput(loginSchema, loginBody);
 
