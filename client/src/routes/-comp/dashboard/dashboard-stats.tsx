@@ -5,12 +5,12 @@ export function DashboardStats({
 	data,
 }: {
 	data:
-		| {
-				totalEvents: number;
-				totalTickets: number;
-				totalRevenue: number;
-		  }
-		| undefined;
+	| {
+		totalEvents: number;
+		totalTickets: number;
+		totalRevenue: number;
+	}
+	| undefined;
 }) {
 	const revenue = data?.totalRevenue;
 	const revenueLabel =
@@ -18,17 +18,17 @@ export function DashboardStats({
 
 	const stats = [
 		{
-			title: "Total Events",
+			title: "Your Events",
 			value: data?.totalEvents ?? 0,
 			icon: <Calendar className="text-blue-500" />,
 		},
 		{
-			title: "Total Tickets Sold",
+			title: "Your Tickets Sold",
 			value: data?.totalTickets ?? 0,
 			icon: <Ticket className="text-green-500" />,
 		},
 		{
-			title: "Total Revenue",
+			title: "Your Revenue",
 			value: revenueLabel,
 			icon: <CircleDollarSign className="text-yellow-500" />,
 		},

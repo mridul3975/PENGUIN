@@ -1,6 +1,5 @@
-import { parse } from "node:path";
 import express from "express";
-import z, { string } from "zod";
+import z from "zod";
 import {
 	bookEvent,
 	deleteEvent,
@@ -47,7 +46,7 @@ router.get(
 	"/stats",
 	requireRole(["host", "user"]),
 	tryCatch(async (req, res) => {
-		const stats = await getStats();
+		const stats = await getStats(req.user.id);
 		if (stats) {
 			return res.json({
 				status: "success",
@@ -129,7 +128,7 @@ router.delete<{ id: string }>(
 
 		// main logic
 		const eventID = validatedParams.id;
-		const result = await deleteEvent(eventID);
+		const result = await deleteEvent(eventID, req.user.id);
 
 		if (result) {
 			return res.json({
@@ -181,7 +180,7 @@ router.post(
 	requireRole(["user", "host"]),
 	tryCatch(async (req, res) => {
 		const userId = req.user.id;
-		const { userid, eventid, ticketcount } = req.body;
+		const { eventid, ticketcount } = req.body;
 
 		const result = await bookEvent({ eventid, ticketcount }, userId);
 

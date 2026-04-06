@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { useState } from "react";
 import { PaginationControls } from "@/components/custom/Pagination";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,13 +11,26 @@ import {
 	CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { fetchMe } from "@/hooks/api/use-auth";
 import { useEvents } from "@/hooks/api/use-event";
 import { DeleteEventComponent } from "./buttons/delete_event";
 import { EventComponent } from "./EventComponent";
 
 export function GetEventById() {
 	const { getById } = useEvents();
+	const [currentUserId, setCurrentUserId] = useState<number | null>(null);
 	const { data, params } = getById;
+
+	useEffect(() => {
+		void (async () => {
+			try {
+				const me = await fetchMe();
+				setCurrentUserId(me.id);
+			} catch {
+				setCurrentUserId(null);
+			}
+		})();
+	}, []);
 
 	return (
 		<Card>
@@ -51,9 +66,9 @@ export function GetEventById() {
 								View Details
 							</Link>
 						</Button>
-						<Button>
+						{currentUserId === event.hostid && (
 							<DeleteEventComponent eventId={event.eventid} />
-						</Button>
+						)}
 					</div>
 				))}
 			</CardFooter>

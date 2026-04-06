@@ -3,7 +3,11 @@ import { Loader } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useBookEvent, type EventSuccessData } from "@/hooks/api/use-event";
+import {
+	useBookEvent,
+	useMakePayment,
+	type EventSuccessData,
+} from "@/hooks/api/use-event";
 import { apiClient } from "@/lib/api-client";
 import { EventComponent } from "./-comp/EventComponent";
 
@@ -19,6 +23,7 @@ function EventDetailsPage() {
 	const [error, setError] = useState<string | null>(null);
 	const [ticketCount, setTicketCount] = useState(1);
 	const bookEvent = useBookEvent();
+	const makePayment = useMakePayment();
 
 	useEffect(() => {
 		let mounted = true;
@@ -92,6 +97,10 @@ function EventDetailsPage() {
 		}
 
 		await bookEvent.execute(currentEvent.eventid, ticketCount);
+		await makePayment.execute({
+			amount: currentEvent.price * ticketCount,
+			method: "UPI",
+		});
 
 		setEvent((previous) => {
 			if (!previous) return previous;
@@ -130,9 +139,9 @@ function EventDetailsPage() {
 						onClick={() => {
 							void handleBookEvent();
 						}}
-						disabled={bookEvent.isLoading || isTicketCountInvalid}
+						disabled={bookEvent.isLoading || makePayment.isLoading || isTicketCountInvalid}
 					>
-						{bookEvent.isLoading ? "Booking..." : "Book now"}
+						{bookEvent.isLoading || makePayment.isLoading ? "Processing..." : "Book now"}
 					</Button>
 				</div>
 				<p className="mt-2 text-sm text-muted-foreground">

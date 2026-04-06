@@ -46,6 +46,11 @@ export function useEvents() {
 	};
 }
 
+export type MakePaymentInput = {
+	amount: number;
+	method: string;
+};
+
 export function useGetEvents() {
 	const [data, setData] = useState<null | EventSuccessData[]>(null);
 	const [page, setPage] = useState(1);
@@ -313,6 +318,47 @@ export function useBookEvent() {
 				return parsedResult.data;
 			}
 			return null;
+		} finally {
+			setIsLoading(false);
+		}
+	}
+
+	return {
+		isLoading,
+		execute,
+	};
+}
+
+export function useMakePayment() {
+	const [isLoading, setIsLoading] = useState(false);
+
+	async function execute(input: MakePaymentInput) {
+		if (input.amount <= 0) {
+			toast.error("Payment amount must be greater than zero");
+			throw new Error("Payment amount must be greater than zero");
+		}
+
+		setIsLoading(true);
+		try {
+			const result = await apiClient(`/event/payment`, {
+				method: "POST",
+				body: JSON.stringify(input),
+			});
+			const parsedResult = (await result.json()) as
+				| ApiResponse<unknown>
+				| { status: "error"; message?: string };
+
+			if (!result.ok || parsedResult.status === "error") {
+				const message =
+					"message" in parsedResult
+						? (parsedResult.message ?? "Payment failed")
+						: "Payment failed";
+				toast.error(message);
+				throw new Error(message);
+			}
+
+			toast.success("Payment completed successfully");
+			return "data" in parsedResult ? parsedResult.data : null;
 		} finally {
 			setIsLoading(false);
 		}

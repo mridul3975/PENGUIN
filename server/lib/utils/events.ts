@@ -1,7 +1,7 @@
 import { and, eq, count, sum } from "drizzle-orm";
 import db from "../../db";
 import { bookingTable, eventTable, paymentTable } from "../../db/schema";
-import { emailExists } from "./users";
+import { RouteError } from "./tryCatch";
 
 // for users
 export async function getAllEvents(page: number = 1, limit: number = 10) {
@@ -77,7 +77,21 @@ export async function searchEventBygenre(genre: string, page = 1, limit = 10) {
 }
 
 // Delete Event
-export async function deleteEvent(eventid: number) {
+export async function deleteEvent(eventid: number, hostId: number) {
+	const [event] = await db
+		.select()
+		.from(eventTable)
+		.where(eq(eventTable.eventid, eventid))
+		.limit(1);
+
+	if (!event) {
+		throw new RouteError("Event not found", 404);
+	}
+
+	if (event.hostid !== hostId) {
+		throw new RouteError("You can only delete your own events", 403);
+	}
+
 	const result = await db
 		.delete(eventTable)
 		.where(eq(eventTable.eventid, eventid))
@@ -175,13 +189,24 @@ export async function makepayment(
 }
 
 //stats
-export async function getStats() {
-	const totalEvents = await db.select({ count: count() }).from(eventTable);
-	const totalTickets = await db.select({ sum: sum(bookingTable.ticketcount) }).from(bookingTable);
+export async function getStats(hostId: number) {
+	const totalEvents = await db
+		.select({ count: count() })
+		.from(eventTable)
+		.where(eq(eventTable.hostid, hostId));
+
+	const totalTickets = await db
+		.select({ sum: sum(bookingTable.ticketcount) })
+		.from(bookingTable)
+		.innerJoin(eventTable, eq(bookingTable.eventid, eventTable.eventid))
+		.where(eq(eventTable.hostid, hostId));
+
 	const totalRevenue = await db
 		.select({ sum: sum(paymentTable.amount) })
 		.from(paymentTable)
-		.where(eq(paymentTable.status, "SUCCESS"));
+		.innerJoin(bookingTable, eq(paymentTable.bookingid, bookingTable.serialid))
+		.innerJoin(eventTable, eq(bookingTable.eventid, eventTable.eventid))
+		.where(and(eq(eventTable.hostid, hostId), eq(paymentTable.status, "SUCCESS")));
 
 	return {
 		totalEvents: Number(totalEvents[0].count),
