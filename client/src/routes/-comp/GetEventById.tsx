@@ -1,4 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { PaginationControls } from "@/components/custom/Pagination";
+import { Button } from "@/components/ui/button";
 import {
 	Card,
 	CardContent,
@@ -6,13 +8,10 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
-
 import { Input } from "@/components/ui/input";
 import { useEvents } from "@/hooks/api/use-event";
-import { EventComponent } from "./EventComponent";
-import { Link } from "@tanstack/react-router";
-import { Button } from "@/components/ui/button";
 import { DeleteEventComponent } from "./buttons/delete_event";
+import { EventComponent } from "./EventComponent";
 
 export function GetEventById() {
 	const { getById } = useEvents();
@@ -59,6 +58,5 @@ export function GetEventById() {
 				))}
 			</CardFooter>
 		</Card>
-
 	);
 }

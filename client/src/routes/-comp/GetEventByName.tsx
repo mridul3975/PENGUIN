@@ -1,4 +1,6 @@
+import { Link } from "@tanstack/react-router";
 import { PaginationControls } from "@/components/custom/Pagination";
+import { Button } from "@/components/ui/button";
 import {
 	Card,
 	CardContent,
@@ -8,10 +10,8 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useEvents } from "@/hooks/api/use-event";
-import { EventComponent } from "./EventComponent";
-import { Button } from "@/components/ui/button";
-import { Link } from "@tanstack/react-router";
 import { DeleteEventComponent } from "./buttons/delete_event";
+import { EventComponent } from "./EventComponent";
 
 export function GetEventByName() {
 	const { getByName } = useEvents();
