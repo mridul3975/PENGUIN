@@ -65,10 +65,10 @@ function DashboardLayout() {
 		}
 	}, [searchInput, getByName.data]);
 	return (
-		<div className="min-h-screen bg-[#f5efe8] px-4 py-4 font-sans text-[#111111] sm:px-6">
-			<div className="mx-auto w-full max-w-full space-y-6">
+		<div className="app-page py-4">
+			<div className="app-shell space-y-6">
 				{/* Top nav */}
-				<div className="flex flex-col gap-4 rounded-[28px] border border-black/10 bg-white/45 px-5 py-4 shadow-[0_8px_24px_rgba(0,0,0,0.03)] backdrop-blur-sm lg:flex-row lg:items-center lg:justify-between">
+				<div className="app-card flex flex-col gap-4 bg-white/80 px-5 py-4 backdrop-blur-sm lg:flex-row lg:items-center lg:justify-between">
 					<div className="flex items-center gap-8">
 						<div className="text-[30px] font-serif font-semibold tracking-tight text-[#111111]">
 							Booker
@@ -205,7 +205,7 @@ function DashboardLayout() {
 				</div>
 
 				{/* Stats */}
-				<div className="rounded-[28px] border border-black/10 bg-white/45 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.03)] sm:p-5">
+				<div className="app-card bg-white/80 p-4 sm:p-5">
 					<DashboardStats data={Data.stats} />
 				</div>
 

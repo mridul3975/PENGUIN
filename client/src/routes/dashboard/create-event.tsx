@@ -50,14 +50,14 @@ function RouteComponent() {
 	return (
 		<div className="mx-auto w-full max-w-3xl px-2 py-2">
 			<form
-				className="rounded-[24px] border border-white/10 bg-[#141414] px-5 py-6 shadow-[0_14px_30px_rgba(0,0,0,0.3)] sm:px-6"
+				className="app-card px-5 py-6 sm:px-6"
 				onSubmit={handleSubmit}
 			>
 				<div className="mb-6">
-					<h3 className="text-2xl font-semibold tracking-tight text-white">
+					<h3 className="text-2xl font-semibold tracking-tight text-foreground">
 						Create Event
 					</h3>
-					<p className="mt-2 text-sm text-white/55">
+					<p className="mt-2 text-sm text-muted-foreground">
 						Publish a new event with pricing and ticket details.
 					</p>
 				</div>
@@ -66,7 +66,7 @@ function RouteComponent() {
 					<div className="space-y-2">
 						<label
 							htmlFor="eventName"
-							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
 						>
 							Event Name
 						</label>
@@ -78,14 +78,14 @@ function RouteComponent() {
 							value={title}
 							onChange={(e) => setTitle(e.target.value)}
 							disabled={isLoading}
-							className="h-12 rounded-[14px] border-white/10 bg-[#101010] text-white placeholder:text-white/25 focus:border-gray-500/70 focus:ring-violet-500/20"
+							className="h-12"
 						/>
 					</div>
 
 					<div className="space-y-2">
 						<label
 							htmlFor="eventGenre"
-							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
 						>
 							Genre
 						</label>
@@ -97,14 +97,14 @@ function RouteComponent() {
 							value={genre}
 							onChange={(e) => setGenre(e.target.value)}
 							disabled={isLoading}
-							className="h-12 rounded-[14px] border-white/10 bg-[#101010] text-white placeholder:text-white/25 focus:border-gray-500/70 focus:ring-violet-500/20"
+							className="h-12"
 						/>
 					</div>
 
 					<div className="space-y-2">
 						<label
 							htmlFor="eventPrice"
-							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
 						>
 							Price
 						</label>
@@ -118,14 +118,14 @@ function RouteComponent() {
 								setPrice(e.target.value === "" ? "" : Number(e.target.value))
 							}
 							disabled={isLoading}
-							className="h-12 rounded-[14px] border-white/10 bg-[#101010] text-white placeholder:text-white/25 focus:border-gray-500/70 focus:ring-violet-500/20"
+							className="h-12"
 						/>
 					</div>
 
 					<div className="space-y-2">
 						<label
 							htmlFor="eventTickets"
-							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
 						>
 							Tickets
 						</label>
@@ -139,7 +139,7 @@ function RouteComponent() {
 								setTickets(e.target.value === "" ? "" : Number(e.target.value))
 							}
 							disabled={isLoading}
-							className="h-12 rounded-[14px] border-white/10 bg-[#101010] text-white placeholder:text-white/25 focus:border-gray-500/70 focus:ring-violet-500/20"
+							className="h-12"
 						/>
 					</div>
 				</div>
@@ -148,7 +148,7 @@ function RouteComponent() {
 					<button
 						type="submit"
 						disabled={isLoading}
-						className="h-11 rounded-2xl bg-gray-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-gray-500 disabled:cursor-not-allowed disabled:opacity-70"
+						className="h-11 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition duration-200 hover:scale-[1.02] hover:bg-[linear-gradient(135deg,#000000,#3c3b3b)] disabled:cursor-not-allowed disabled:opacity-70"
 					>
 						{isLoading ? "Creating..." : "Create Event"}
 					</button>
@@ -156,7 +156,7 @@ function RouteComponent() {
 						type="button"
 						disabled={isLoading}
 						onClick={() => navigate({ to: ".." })}
-						className="h-11 rounded-2xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-70"
+						className="h-11 rounded-full border border-border bg-card px-5 text-sm font-semibold text-foreground transition duration-200 hover:scale-[1.02] hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-70"
 					>
 						Back
 					</button>

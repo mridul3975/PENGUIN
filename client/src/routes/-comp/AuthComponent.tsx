@@ -35,14 +35,14 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 	}
 
 	return (
-		<form onSubmit={handleSubmit} className="mx-auto w-full max-w-[390px] px-4">
-			<div className="rounded-[28px] border border-white/10 bg-[#181818] px-6 py-8 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+		<form onSubmit={handleSubmit} className="mx-auto w-full max-w-107.5 px-4">
+			<div className="auth-card">
 				{/* Header */}
 				<div className="text-center">
-					<h2 className="text-[32px] font-semibold tracking-tight text-white">
+					<h2 className="text-[32px] font-semibold tracking-tight text-foreground">
 						{isSignup ? "Create account" : "Welcome back"}
 					</h2>
-					<p className="mt-3 text-sm text-white/55">
+					<p className="mt-3 text-sm text-muted-foreground">
 						{isSignup
 							? "Join our premium SaaS platform today."
 							: "Use your email and password to log in."}
@@ -50,20 +50,20 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				</div>
 
 				{/* Mode switch */}
-				<div className="relative mt-7 grid grid-cols-2 rounded-[14px] border border-white/10 bg-[#141414] p-1">
+				<div className="auth-segment">
 					<span
 						aria-hidden="true"
-						className={`pointer-events-none absolute bottom-1 top-1 w-[calc(50%-0.25rem)] rounded-[10px] bg-gray-600 transition-transform duration-300 ease-out ${
-							isSignup ? "translate-x-0" : "translate-x-full"
-						}`}
+						className={`auth-segment-slider ${isSignup ? "translate-x-0" : "translate-x-full"
+							}`}
 					/>
 					<button
 						type="button"
 						onClick={() => setMode("signup")}
 						disabled={isBusy}
-						className={`relative z-10 rounded-[10px] py-2 text-sm font-semibold transition-colors duration-300 ${
-							isSignup ? "text-white" : "text-white/55 hover:text-white"
-						}`}
+						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${isSignup
+								? "text-primary-foreground"
+								: "text-muted-foreground hover:text-foreground"
+							}`}
 					>
 						Sign up
 					</button>
@@ -72,9 +72,10 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 						type="button"
 						onClick={() => setMode("login")}
 						disabled={isBusy}
-						className={`relative z-10 rounded-[10px] py-2 text-sm font-semibold transition-colors duration-300 ${
-							!isSignup ? "text-white" : "text-white/55 hover:text-white"
-						}`}
+						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${!isSignup
+								? "text-primary-foreground"
+								: "text-muted-foreground hover:text-foreground"
+							}`}
 					>
 						Login
 					</button>
@@ -83,19 +84,17 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				{/* Form fields */}
 				<div className="mt-6 space-y-4">
 					<div
-						className={`grid transition-all duration-300 ease-out ${
-							isSignup
+						className={`grid transition-all duration-300 ease-out ${isSignup
 								? "grid-rows-[1fr] opacity-100"
 								: "grid-rows-[0fr] opacity-0"
-						}`}
+							}`}
 					>
 						<div className="overflow-hidden">
 							<div
-								className={`space-y-2 pb-4 transition-all duration-300 ease-out ${
-									isSignup ? "translate-y-0" : "-translate-y-1"
-								}`}
+								className={`space-y-2 pb-4 transition-all duration-300 ease-out ${isSignup ? "translate-y-0" : "-translate-y-1"
+									}`}
 							>
-								<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+								<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
 									Username
 								</label>
 								<input
@@ -104,14 +103,14 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 									onChange={(e) => setName(e.target.value)}
 									placeholder="johndoe"
 									disabled={isBusy || !isSignup}
-									className="h-12 w-full rounded-[14px] border border-white/10 bg-[#141414] px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-gray-500/70 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+									className="auth-input"
 								/>
 							</div>
 						</div>
 					</div>
 
 					<div className="space-y-2">
-						<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+						<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
 							Email address
 						</label>
 						<input
@@ -120,12 +119,12 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 							onChange={(e) => setEmail(e.target.value)}
 							placeholder="hello@ethereal.ai"
 							disabled={isBusy}
-							className="h-12 w-full rounded-[14px] border border-white/10 bg-[#141414] px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-gray-600/70 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+							className="auth-input"
 						/>
 					</div>
 
 					<div className="space-y-2">
-						<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+						<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
 							Password
 						</label>
 						<input
@@ -135,11 +134,11 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 							placeholder="••••••••••••"
 							disabled={isBusy}
 							minLength={6}
-							className="h-12 w-full rounded-[14px] border border-white/10 bg-[#141414] px-4 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-gray-600/70 focus:ring-2 focus:ring-violet-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+							className="auth-input"
 						/>
 					</div>
 
-					<p className="pt-1 text-sm text-white/50">
+					<p className="pt-1 text-sm text-muted-foreground">
 						{isSignup
 							? "Create an account with your name, email, and password."
 							: "Log in with the email and password you used to sign up."}
@@ -149,7 +148,7 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 					<button
 						type="submit"
 						disabled={isBusy}
-						className="mt-1 flex h-12 w-full items-center justify-center rounded-[14px] bg-gray-600 text-sm font-semibold text-white transition hover:bg-gray-600 disabled:cursor-not-allowed disabled:opacity-70"
+						className="mt-1 flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition duration-200 hover:scale-[1.02] hover:bg-[linear-gradient(135deg,#000000,#3c3b3b)] disabled:cursor-not-allowed disabled:opacity-70"
 					>
 						{isBusy
 							? isSignup

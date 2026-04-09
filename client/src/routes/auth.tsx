@@ -18,7 +18,7 @@ function AuthRoute() {
 	const navigate = useNavigate({ from: "/auth" });
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-[#0b0b0b] px-4">
+		<div className="auth-shell flex items-center justify-center">
 			<AuthComponent onAuthSuccess={() => navigate({ to: "/dashboard" })} />
 		</div>
 	);

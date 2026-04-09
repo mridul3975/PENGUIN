@@ -1,26 +1,44 @@
 import type { EventSuccessData } from "@/hooks/api/use-event";
+import { Calendar, Music } from "lucide-react";
 
-export function EventComponent(params: { event: EventSuccessData }) {
-	const { event } = params;
+interface EventComponentProps {
+	event: EventSuccessData & { imageUrl?: string };
+}
+
+export function EventComponent({ event }: EventComponentProps) {
 	return (
-		<div
-			key={event.eventid}
-			className="w-full rounded-[16px] border border-white/10 bg-[#101010] p-4"
-		>
-			<h3 className="text-lg font-semibold tracking-tight text-white">
-				{event.title}
-			</h3>
-			<div className="mt-3 grid gap-2 text-sm text-white/65 sm:grid-cols-3">
-				<p>
-					Genre: <span className="text-white">{event.genre}</span>
-				</p>
-				<p>
-					Price: <span className="text-white">${event.price}</span>
-				</p>
-				<p>
-					Total Tickets:{" "}
-					<span className="text-white">{event.totaltickets}</span>
-				</p>
+		<div key={event.eventid} className="event-card">
+			{/* Event Image */}
+			{event.imageUrl ? (
+				<img src={event.imageUrl} alt={event.title} className="event-card-image" />
+			) : (
+				<div className="event-card-image bg-linear-to-br from-secondary to-muted" />
+			)}
+
+			{/* Event Details */}
+			<div className="event-card-body">
+				<div>
+					<h3 className="event-card-title">{event.title}</h3>
+					<p className="event-card-price">
+						${event.price}
+						<span className="event-card-price-label">Starting price</span>
+					</p>
+				</div>
+
+				<div className="event-card-meta">
+					<p>ID: {event.eventid}</p>
+				</div>
+
+				<div className="event-card-divider">
+					<div className="flex items-center gap-2">
+						<Music className="h-4 w-4" />
+						Genre: <span className="font-medium">{event.genre}</span>
+					</div>
+					<div className="flex items-center gap-2">
+						<Calendar className="h-4 w-4" />
+						Tickets: <span className="font-medium">{event.totaltickets}</span>
+					</div>
+				</div>
 			</div>
 		</div>
 	);

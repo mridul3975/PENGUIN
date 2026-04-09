@@ -69,13 +69,13 @@ function RouteComponent() {
 	}, []);
 
 	return (
-		<Card className="border-white/10 bg-[#181818] shadow-none">
-			<CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-white/10 pb-5">
+		<Card className="app-card">
+			<CardHeader className="flex flex-row items-center justify-between gap-4 border-b border-border pb-5">
 				<div>
-					<CardTitle className="text-2xl font-semibold text-white">
+					<CardTitle className="text-2xl font-semibold text-foreground">
 						My Events
 					</CardTitle>
-					<p className="mt-1 text-sm text-white/55">
+					<p className="mt-1 text-sm text-muted-foreground">
 						Track and manage all events you have published.
 					</p>
 				</div>
@@ -113,7 +113,7 @@ function RouteComponent() {
 								}
 							})();
 						}}
-						className="h-10 rounded-xl border-white/15 bg-white/5 px-4 text-white hover:bg-white/10"
+						className="h-10 px-4"
 					>
 						Refresh
 					</Button>
@@ -122,30 +122,28 @@ function RouteComponent() {
 						type="button"
 						variant="outline"
 						onClick={() => setIsExpanded((prev) => !prev)}
-						className="h-10 rounded-xl border-white/15 bg-white/5 px-3 text-white hover:bg-white/10"
+						className="h-10 px-3"
 					>
 						<span className="mr-2 text-sm">{isExpanded ? "Hide" : "Show"}</span>
 						<ChevronDown
-							className={`h-4 w-4 transition-transform duration-300 ${
-								isExpanded ? "rotate-180" : "rotate-0"
-							}`}
+							className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : "rotate-0"
+								}`}
 						/>
 					</Button>
 				</div>
 			</CardHeader>
 			<CardContent
-				className={`space-y-4 overflow-hidden transition-all duration-300 ${
-					isExpanded
+				className={`space-y-4 overflow-hidden transition-all duration-300 ${isExpanded
 						? "max-h-[72vh] pt-6 opacity-100"
 						: "max-h-0 pt-0 opacity-0"
-				}`}
+					}`}
 			>
 				{isLoading ? (
-					<div className="flex items-center gap-2 text-white/60">
+					<div className="flex items-center gap-2 text-muted-foreground">
 						<Loader className="animate-spin" /> Loading your events...
 					</div>
 				) : error ? (
-					<p className="rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+					<p className="rounded-2xl border border-destructive/20 bg-destructive/10 px-4 py-3 text-sm text-destructive">
 						{error}
 					</p>
 				) : myEvents.length > 0 ? (
@@ -154,14 +152,14 @@ function RouteComponent() {
 							{pagedEvents.map((event) => (
 								<div
 									key={event.eventid}
-									className="space-y-4 rounded-[18px] border border-white/10 bg-[#141414] p-4 transition-colors hover:border-white/20"
+									className="space-y-4 rounded-2xl border border-border bg-card p-4 transition-colors hover:bg-secondary"
 								>
 									<EventComponent event={event} />
 									<div className="flex flex-wrap gap-2">
 										<Button
 											asChild
 											variant="outline"
-											className="rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10"
+											className="rounded-full"
 										>
 											<Link
 												to="/event/$eventID"
@@ -175,8 +173,8 @@ function RouteComponent() {
 							))}
 						</div>
 
-						<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#141414] px-4 py-3">
-							<p className="text-sm text-white/60">
+						<div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-card px-4 py-3">
+							<p className="text-sm text-muted-foreground">
 								Page {page} of {totalPages}
 							</p>
 							<div className="flex flex-wrap items-center gap-2">
@@ -185,7 +183,7 @@ function RouteComponent() {
 									variant="outline"
 									onClick={() => setPage((prev) => Math.max(1, prev - 1))}
 									disabled={page <= 1}
-									className="rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10 disabled:opacity-50"
+									className="rounded-full disabled:opacity-50"
 								>
 									Previous
 								</Button>
@@ -196,7 +194,7 @@ function RouteComponent() {
 										setPage((prev) => Math.min(totalPages, prev + 1))
 									}
 									disabled={page >= totalPages}
-									className="rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10 disabled:opacity-50"
+									className="rounded-full disabled:opacity-50"
 								>
 									Next
 								</Button>
@@ -207,7 +205,7 @@ function RouteComponent() {
 										setPage(1);
 									}}
 								>
-									<SelectTrigger className="w-36 rounded-xl border-white/15 bg-white/5 text-white">
+									<SelectTrigger className="w-36 rounded-full border-border bg-card text-foreground">
 										<SelectValue placeholder="Per page" />
 									</SelectTrigger>
 									<SelectContent>
@@ -220,7 +218,7 @@ function RouteComponent() {
 						</div>
 					</>
 				) : (
-					<p className="rounded-3xl border border-white/10 bg-[#141414] px-4 py-4 text-sm text-white/55">
+					<p className="rounded-3xl border border-border bg-card px-4 py-4 text-sm text-muted-foreground">
 						You have not created any events yet.
 					</p>
 				)}

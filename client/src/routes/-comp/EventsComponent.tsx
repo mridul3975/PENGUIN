@@ -1,53 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { GetAllEvent } from "./GetAllEvents";
 import { GetEventByGenre } from "./GetEventByGenre";
 import { GetEventById } from "./GetEventById";
 import { GetEventByName } from "./GetEventByName";
 
-export default function EventsComponent() {
-	const [activeFilter, setActiveFilter] = useState("all");
+interface EventsComponentProps {
+	activeFilter: string;
+}
 
+export default function EventsComponent({ activeFilter }: EventsComponentProps) {
 	return (
-		<div className="flex flex-col min-h-screen p-8 gap-8">
-			<header className="flex flex-col gap-4 border-b pb-6">
-				<h1 className="text-2xl font-bold">Event Management</h1>
-
-				{/* Filter Menu */}
-				<Tabs
-					defaultValue="all"
-					onValueChange={setActiveFilter}
-					className="w-100"
-				>
-					<TabsList>
-						<TabsTrigger value="all">All Events</TabsTrigger>
-						<TabsTrigger value="genre">By Genre</TabsTrigger>
-						<TabsTrigger value="id">By ID</TabsTrigger>
-						<TabsTrigger value="name">By Name</TabsTrigger>
-					</TabsList>
-
-					<div className="mt-4">
-						<TabsContent value="all">
-							<p className="text-sm text-muted-foreground"></p>
-						</TabsContent>
-						<TabsContent value="genre">
-							<GetEventByGenre />
-						</TabsContent>
-						<TabsContent value="id">
-							<GetEventById />
-						</TabsContent>
-						<TabsContent value="name">
-							<GetEventByName />
-						</TabsContent>
-					</div>
-				</Tabs>
-			</header>
-
-			<main className="flex-1">
-				{activeFilter === "all" && <GetAllEvent />}
-			</main>
-		</div>
+		<>
+			{activeFilter === "all" && <GetAllEvent />}
+			{activeFilter === "genre" && <GetEventByGenre />}
+			{activeFilter === "id" && <GetEventById />}
+			{activeFilter === "name" && <GetEventByName />}
+		</>
 	);
 }
