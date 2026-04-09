@@ -5,7 +5,7 @@ import userRoutes from "./user.routes";
 const router = express.Router();
 
 router.get("/", (_req, res) => {
-	res.send("Hello World! This is the root route.");
+	res.send("OK");
 });
 
 router.use("/user", userRoutes);

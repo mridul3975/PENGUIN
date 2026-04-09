@@ -1,13 +1,11 @@
 {
-	"scripts": {
-		"client:dev": "bun run --cwd client dev",
-		"server:dev": "bun run --cwd server dev"
-	},
-	"dependencies": {
-		"@radix-ui/react-slot": "^1.2.4",
-		"@tanstack/router-vite-plugin": "^1.166.13"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.4.0"
-	}
+  "name": "penguin",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "client:dev": "bun run --cwd client dev",
+    "server:dev": "bun run --cwd server dev",
+    "web:dev": "bun run --parallel client:dev server:dev"
+  }
 }
