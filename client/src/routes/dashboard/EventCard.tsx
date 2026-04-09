@@ -17,22 +17,22 @@ export const Route = createFileRoute("/dashboard/EventCard")({
 
 export function EventCard({ event }: { event: EventSuccessData }) {
 	return (
-		<Card className="mx-auto mt-6 w-full max-w-md px-4">
-			<CardHeader>
-				<CardTitle>{event.title}</CardTitle>
+		<Card className="mx-auto w-full max-w-xl rounded-[24px] border-white/10 bg-[#181818] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+			<CardHeader className="border-b border-white/10 pb-4">
+				<CardTitle className="text-2xl font-semibold tracking-tight text-white">{event.title}</CardTitle>
 			</CardHeader>
-			<CardContent className="space-y-1">
+			<CardContent className="space-y-2 pt-5 text-sm text-white/70">
 				<p>
-					<strong>Event ID:</strong> {event.eventid}
+					<strong className="text-white">Event ID:</strong> {event.eventid}
 				</p>
 				<p>
-					<strong>Genre:</strong> {event.genre}
+					<strong className="text-white">Genre:</strong> {event.genre}
 				</p>
 				<p>
-					<strong>Price:</strong> INR {event.price}
+					<strong className="text-white">Price:</strong> INR {event.price}
 				</p>
 				<p>
-					<strong>Tickets:</strong> {event.totaltickets}
+					<strong className="text-white">Tickets:</strong> {event.totaltickets}
 				</p>
 			</CardContent>
 		</Card>
@@ -87,7 +87,7 @@ function RouteComponent() {
 
 	if (isLoading) {
 		return (
-			<div className="flex min-h-screen items-center justify-center">
+			<div className="flex min-h-[60vh] items-center justify-center text-white/60">
 				<Loader className="animate-spin" />
 			</div>
 		);
@@ -95,20 +95,20 @@ function RouteComponent() {
 
 	if (error || !event) {
 		return (
-			<div className="flex min-h-screen items-center justify-center text-red-600">
+			<div className="flex min-h-[60vh] items-center justify-center rounded-3xl border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-300">
 				{error ?? "Unable to load event"}
 			</div>
 		);
 	}
 
 	return (
-		<div className="mx-auto mt-6 w-full max-w-md px-4">
+		<div className="mx-auto w-full max-w-xl space-y-4">
 			<EventCard event={event} />
 
 			<button
 				type="button"
 				onClick={() => navigate({ to: ".." })}
-				className="mb-4 rounded-md bg-gray-200 px-4 py-2 text-black hover:bg-gray-300"
+				className="h-11 rounded-2xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
 			>
 				Back
 			</button>

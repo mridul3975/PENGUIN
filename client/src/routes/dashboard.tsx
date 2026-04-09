@@ -45,28 +45,37 @@ function DashboardLayout() {
 	const navigate1 = useNavigate({ from: "/dashboard" });
 	const navigate2 = useNavigate({ from: "/dashboard" });
 	return (
-		<div className="flex-1 space-y-4 p-8 pt-6">
-			<div className="flex items-center justify-between space-y-2">
-				<h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
-			</div>
+		<div className="min-h-screen bg-[#111111] px-4 py-8 sm:px-6">
+			<div className="mx-auto w-full max-w-6xl space-y-6">
+				<div className="rounded-[28px] border border-white/10 bg-[#181818] px-6 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+					<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+						<div>
+							<h2 className="text-3xl font-semibold tracking-tight text-white">Dashboard</h2>
+							<p className="mt-2 text-sm text-white/55">Manage events, monitor performance, and grow your audience.</p>
+						</div>
+						<div className="flex flex-wrap gap-3">
+							<Button
+								onClick={() => navigate1({ to: "/dashboard/create-event" })}
+								className="h-11 rounded-2xl bg-gray-600 px-5 text-sm font-semibold text-white transition-colors hover:bg-gray-500"
+							>
+								Create New Event
+							</Button>
+							<Button
+								onClick={() => navigate2({ to: "/test" })}
+								className="h-11 rounded-2xl border border-white/15 bg-white/5 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+							>
+								Search Events
+							</Button>
+						</div>
+					</div>
+				</div>
 
-			<DashboardStats data={Data.stats} />
+				<DashboardStats data={Data.stats} />
 
-			<div className="pt-4">
-				<Outlet />
+				<div className="rounded-[28px] border border-white/10 bg-[#181818] px-6 py-7 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
+					<Outlet />
+				</div>
 			</div>
-			<Button
-				onClick={() => navigate1({ to: "/dashboard/create-event" })}
-				className="px-4 py-2 rounded bg-gray-600 text-white hover:bg-gray-900"
-			>
-				Create New Event
-			</Button>
-			<Button
-				onClick={() => navigate2({ to: "/test" })}
-				className="px-4 py-2 rounded bg-gray-600 text-white hover:bg-gray-900"
-			>
-				Search Events
-			</Button>
 		</div>
 	);
 }
