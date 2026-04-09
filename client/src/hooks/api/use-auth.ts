@@ -21,17 +21,17 @@ export type UserProfile = {
 
 export type MeResponse =
 	| {
-		status: "success";
-		data: UserProfile;
-	}
+			status: "success";
+			data: UserProfile;
+	  }
 	| {
-		status: "error";
-		message: string;
-		error: {
-			data: Record<string, string>;
-			type: string;
-		};
-	};
+			status: "error";
+			message: string;
+			error: {
+				data: Record<string, string>;
+				type: string;
+			};
+	  };
 
 export async function fetchMe() {
 	const res = await apiClient(`/user/me`, {
@@ -59,17 +59,17 @@ type LoginSuccessData = undefined;
 
 export type LoginResponse =
 	| {
-		status: "success";
-		data: LoginSuccessData;
-	}
+			status: "success";
+			data: LoginSuccessData;
+	  }
 	| {
-		status: "error";
-		message: string;
-		error: {
-			data: Record<string, string>;
-			type: string;
-		};
-	};
+			status: "error";
+			message: string;
+			error: {
+				data: Record<string, string>;
+				type: string;
+			};
+	  };
 
 export function useLogin() {
 	const [data, setData] = useState<LoginSuccessData | null>(null);
@@ -126,17 +126,17 @@ type SignupSuccessData = {
 };
 export type SignupResponse =
 	| {
-		status: "success";
-		data: SignupSuccessData;
-	}
+			status: "success";
+			data: SignupSuccessData;
+	  }
 	| {
-		status: "error";
-		message: string;
-		error: {
-			data: Record<string, string>;
-			type: string;
-		};
-	};
+			status: "error";
+			message: string;
+			error: {
+				data: Record<string, string>;
+				type: string;
+			};
+	  };
 
 export function useSignup() {
 	const [data, setData] = useState<SignupSuccessData | null>(null);

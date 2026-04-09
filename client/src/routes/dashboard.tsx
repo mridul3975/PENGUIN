@@ -18,7 +18,6 @@ export type DashboardData = {
 
 export const Route = createFileRoute("/dashboard")({
 	beforeLoad: async () => {
-		// biome-ignore lint/suspicious/noImplicitAnyLet: <explanation>
 		let me;
 		try {
 			me = await fetchMe();
@@ -26,7 +25,6 @@ export const Route = createFileRoute("/dashboard")({
 			throw redirect({ to: "/auth" });
 		}
 
-		// biome-ignore lint/suspicious/noImplicitAnyLet: <explanation>
 		let stats;
 		try {
 			stats = await fetchEventStats();

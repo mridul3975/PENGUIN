@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
+	type EventSuccessData,
 	useBookEvent,
 	useMakePayment,
-	type EventSuccessData,
 } from "@/hooks/api/use-event";
 import { apiClient } from "@/lib/api-client";
 import { EventComponent } from "./-comp/EventComponent";
@@ -139,9 +139,15 @@ function EventDetailsPage() {
 						onClick={() => {
 							void handleBookEvent();
 						}}
-						disabled={bookEvent.isLoading || makePayment.isLoading || isTicketCountInvalid}
+						disabled={
+							bookEvent.isLoading ||
+							makePayment.isLoading ||
+							isTicketCountInvalid
+						}
 					>
-						{bookEvent.isLoading || makePayment.isLoading ? "Processing..." : "Book now"}
+						{bookEvent.isLoading || makePayment.isLoading
+							? "Processing..."
+							: "Book now"}
 					</Button>
 				</div>
 				<p className="mt-2 text-sm text-muted-foreground">

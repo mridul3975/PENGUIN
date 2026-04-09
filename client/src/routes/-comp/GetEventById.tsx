@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PaginationControls } from "@/components/custom/Pagination";
 import { Button } from "@/components/ui/button";
 import {
