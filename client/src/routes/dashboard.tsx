@@ -6,14 +6,14 @@ import {
 	useNavigate,
 	useRouteContext,
 } from "@tanstack/react-router";
+import { Bell, Plus, Search, Settings, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Loader } from "@/components/custom/Loader";
 import { fetchMe } from "@/hooks/api/use-auth";
+import type { EventSuccessData } from "@/hooks/api/use-event";
+import { useEvents } from "@/hooks/api/use-event";
 import { DashboardStats } from "./-comp/dashboard/dashboard-stats";
 import { fetchEventStats } from "./-comp/dashboard/event-stats";
-import { Bell, Plus, Search, Settings, X } from "lucide-react";
-import { useEvents } from "@/hooks/api/use-event";
-import type { EventSuccessData } from "@/hooks/api/use-event";
 
 export type DashboardData = {
 	me: { id: number; email: string; role: string; age: number };
@@ -130,9 +130,15 @@ function DashboardLayout() {
 												key={event.eventid}
 												className="p-3 rounded-lg border border-black/8 bg-[#fbf7f0] hover:border-black/20 transition"
 											>
-												<h4 className="font-semibold text-[#111111] text-sm">{event.title}</h4>
-												<p className="text-xs text-[#8a8178] mt-1">{event.genre}</p>
-												<p className="text-xs text-[#6f665f] mt-1">₹{event.price} • {event.totaltickets} tickets</p>
+												<h4 className="font-semibold text-[#111111] text-sm">
+													{event.title}
+												</h4>
+												<p className="text-xs text-[#8a8178] mt-1">
+													{event.genre}
+												</p>
+												<p className="text-xs text-[#6f665f] mt-1">
+													₹{event.price} • {event.totaltickets} tickets
+												</p>
 												<Link
 													to="/event/$eventID"
 													params={{ eventID: String(event.eventid) }}
@@ -172,7 +178,8 @@ function DashboardLayout() {
 							Dashboard
 						</h2>
 						<p className="mt-3 max-w-2xl text-base leading-7 text-[#6f665f] sm:text-[17px]">
-							Manage events, monitor performance, and grow your audience within the industrial ecosystem.
+							Manage events, monitor performance, and grow your audience within
+							the industrial ecosystem.
 						</p>
 					</div>
 
@@ -235,8 +242,18 @@ function DashboardLayout() {
 							<div className="rounded-[26px] border border-black/8 bg-[#fffaf3] p-3 sm:p-5">
 								<svg viewBox="0 0 1000 460" className="h-80 w-full">
 									<defs>
-										<linearGradient id="revenueFill" x1="0" y1="0" x2="0" y2="1">
-											<stop offset="0%" stopColor="#111111" stopOpacity="0.10" />
+										<linearGradient
+											id="revenueFill"
+											x1="0"
+											y1="0"
+											x2="0"
+											y2="1"
+										>
+											<stop
+												offset="0%"
+												stopColor="#111111"
+												stopOpacity="0.10"
+											/>
 											<stop offset="100%" stopColor="#111111" stopOpacity="0" />
 										</linearGradient>
 									</defs>

@@ -5,12 +5,12 @@ export function DashboardStats({
 	data,
 }: {
 	data:
-	| {
-		totalEvents: number;
-		totalTickets: number;
-		totalRevenue: number;
-	}
-	| undefined;
+		| {
+				totalEvents: number;
+				totalTickets: number;
+				totalRevenue: number;
+		  }
+		| undefined;
 }) {
 	const revenue = data?.totalRevenue;
 	const revenueLabel =
@@ -58,7 +58,9 @@ export function DashboardStats({
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<p className="text-3xl font-semibold tracking-tight text-white">{stat.value}</p>
+						<p className="text-3xl font-semibold tracking-tight text-white">
+							{stat.value}
+						</p>
 					</CardContent>
 				</Card>
 			))}

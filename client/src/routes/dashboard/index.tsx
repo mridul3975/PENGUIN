@@ -75,7 +75,9 @@ function RouteComponent() {
 					<CardTitle className="text-2xl font-semibold text-white">
 						My Events
 					</CardTitle>
-					<p className="mt-1 text-sm text-white/55">Track and manage all events you have published.</p>
+					<p className="mt-1 text-sm text-white/55">
+						Track and manage all events you have published.
+					</p>
 				</div>
 				<div className="flex items-center gap-2">
 					<Button
@@ -124,15 +126,19 @@ function RouteComponent() {
 					>
 						<span className="mr-2 text-sm">{isExpanded ? "Hide" : "Show"}</span>
 						<ChevronDown
-							className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : "rotate-0"
-								}`}
+							className={`h-4 w-4 transition-transform duration-300 ${
+								isExpanded ? "rotate-180" : "rotate-0"
+							}`}
 						/>
 					</Button>
 				</div>
 			</CardHeader>
 			<CardContent
-				className={`space-y-4 overflow-hidden transition-all duration-300 ${isExpanded ? "max-h-[72vh] pt-6 opacity-100" : "max-h-0 pt-0 opacity-0"
-					}`}
+				className={`space-y-4 overflow-hidden transition-all duration-300 ${
+					isExpanded
+						? "max-h-[72vh] pt-6 opacity-100"
+						: "max-h-0 pt-0 opacity-0"
+				}`}
 			>
 				{isLoading ? (
 					<div className="flex items-center gap-2 text-white/60">
@@ -186,7 +192,9 @@ function RouteComponent() {
 								<Button
 									type="button"
 									variant="outline"
-									onClick={() => setPage((prev) => Math.min(totalPages, prev + 1))}
+									onClick={() =>
+										setPage((prev) => Math.min(totalPages, prev + 1))
+									}
 									disabled={page >= totalPages}
 									className="rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10 disabled:opacity-50"
 								>

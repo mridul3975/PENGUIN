@@ -54,13 +54,20 @@ function RouteComponent() {
 				onSubmit={handleSubmit}
 			>
 				<div className="mb-6">
-					<h3 className="text-2xl font-semibold tracking-tight text-white">Create Event</h3>
-					<p className="mt-2 text-sm text-white/55">Publish a new event with pricing and ticket details.</p>
+					<h3 className="text-2xl font-semibold tracking-tight text-white">
+						Create Event
+					</h3>
+					<p className="mt-2 text-sm text-white/55">
+						Publish a new event with pricing and ticket details.
+					</p>
 				</div>
 
 				<div className="grid gap-5 sm:grid-cols-2">
 					<div className="space-y-2">
-						<label htmlFor="eventName" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+						<label
+							htmlFor="eventName"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+						>
 							Event Name
 						</label>
 						<Input
@@ -76,7 +83,10 @@ function RouteComponent() {
 					</div>
 
 					<div className="space-y-2">
-						<label htmlFor="eventGenre" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+						<label
+							htmlFor="eventGenre"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+						>
 							Genre
 						</label>
 						<Input
@@ -92,7 +102,10 @@ function RouteComponent() {
 					</div>
 
 					<div className="space-y-2">
-						<label htmlFor="eventPrice" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+						<label
+							htmlFor="eventPrice"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+						>
 							Price
 						</label>
 						<Input
@@ -110,7 +123,10 @@ function RouteComponent() {
 					</div>
 
 					<div className="space-y-2">
-						<label htmlFor="eventTickets" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
+						<label
+							htmlFor="eventTickets"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45"
+						>
 							Tickets
 						</label>
 						<Input

@@ -71,7 +71,6 @@ router.get(
 	}),
 );
 
-
 // User/host => GET => Get event by event id
 router.get("/:id", requireRole(["host", "user"]), async (req, res) => {
 	const params = req.params;
@@ -224,7 +223,5 @@ router.post(
 		}
 	}),
 );
-
-
 
 export default router;

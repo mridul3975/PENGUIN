@@ -53,15 +53,17 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				<div className="relative mt-7 grid grid-cols-2 rounded-[14px] border border-white/10 bg-[#141414] p-1">
 					<span
 						aria-hidden="true"
-						className={`pointer-events-none absolute bottom-1 top-1 w-[calc(50%-0.25rem)] rounded-[10px] bg-gray-600 transition-transform duration-300 ease-out ${isSignup ? "translate-x-0" : "translate-x-full"
-							}`}
+						className={`pointer-events-none absolute bottom-1 top-1 w-[calc(50%-0.25rem)] rounded-[10px] bg-gray-600 transition-transform duration-300 ease-out ${
+							isSignup ? "translate-x-0" : "translate-x-full"
+						}`}
 					/>
 					<button
 						type="button"
 						onClick={() => setMode("signup")}
 						disabled={isBusy}
-						className={`relative z-10 rounded-[10px] py-2 text-sm font-semibold transition-colors duration-300 ${isSignup ? "text-white" : "text-white/55 hover:text-white"
-							}`}
+						className={`relative z-10 rounded-[10px] py-2 text-sm font-semibold transition-colors duration-300 ${
+							isSignup ? "text-white" : "text-white/55 hover:text-white"
+						}`}
 					>
 						Sign up
 					</button>
@@ -70,8 +72,9 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 						type="button"
 						onClick={() => setMode("login")}
 						disabled={isBusy}
-						className={`relative z-10 rounded-[10px] py-2 text-sm font-semibold transition-colors duration-300 ${!isSignup ? "text-white" : "text-white/55 hover:text-white"
-							}`}
+						className={`relative z-10 rounded-[10px] py-2 text-sm font-semibold transition-colors duration-300 ${
+							!isSignup ? "text-white" : "text-white/55 hover:text-white"
+						}`}
 					>
 						Login
 					</button>
@@ -80,13 +83,17 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				{/* Form fields */}
 				<div className="mt-6 space-y-4">
 					<div
-						className={`grid transition-all duration-300 ease-out ${isSignup ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-							}`}
+						className={`grid transition-all duration-300 ease-out ${
+							isSignup
+								? "grid-rows-[1fr] opacity-100"
+								: "grid-rows-[0fr] opacity-0"
+						}`}
 					>
 						<div className="overflow-hidden">
 							<div
-								className={`space-y-2 pb-4 transition-all duration-300 ease-out ${isSignup ? "translate-y-0" : "-translate-y-1"
-									}`}
+								className={`space-y-2 pb-4 transition-all duration-300 ease-out ${
+									isSignup ? "translate-y-0" : "-translate-y-1"
+								}`}
 							>
 								<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-white/45">
 									Username
@@ -144,7 +151,11 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 						disabled={isBusy}
 						className="mt-1 flex h-12 w-full items-center justify-center rounded-[14px] bg-gray-600 text-sm font-semibold text-white transition hover:bg-gray-600 disabled:cursor-not-allowed disabled:opacity-70"
 					>
-						{isBusy ? (isSignup ? "Signing up..." : "Logging in...") : "Continue"}
+						{isBusy
+							? isSignup
+								? "Signing up..."
+								: "Logging in..."
+							: "Continue"}
 					</button>
 				</div>
 			</div>

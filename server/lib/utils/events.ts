@@ -1,4 +1,4 @@
-import { and, eq, count, sum } from "drizzle-orm";
+import { and, count, eq, sum } from "drizzle-orm";
 import db from "../../db";
 import { bookingTable, eventTable, paymentTable } from "../../db/schema";
 import { RouteError } from "./tryCatch";
@@ -210,7 +210,9 @@ export async function getStats(hostId: number) {
 		.from(paymentTable)
 		.innerJoin(bookingTable, eq(paymentTable.bookingid, bookingTable.serialid))
 		.innerJoin(eventTable, eq(bookingTable.eventid, eventTable.eventid))
-		.where(and(eq(eventTable.hostid, hostId), eq(paymentTable.status, "SUCCESS")));
+		.where(
+			and(eq(eventTable.hostid, hostId), eq(paymentTable.status, "SUCCESS")),
+		);
 
 	return {
 		totalEvents: Number(totalEvents[0].count),

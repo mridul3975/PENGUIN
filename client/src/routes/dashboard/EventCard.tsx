@@ -19,7 +19,9 @@ export function EventCard({ event }: { event: EventSuccessData }) {
 	return (
 		<Card className="mx-auto w-full max-w-xl rounded-[24px] border-white/10 bg-[#181818] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
 			<CardHeader className="border-b border-white/10 pb-4">
-				<CardTitle className="text-2xl font-semibold tracking-tight text-white">{event.title}</CardTitle>
+				<CardTitle className="text-2xl font-semibold tracking-tight text-white">
+					{event.title}
+				</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-2 pt-5 text-sm text-white/70">
 				<p>
