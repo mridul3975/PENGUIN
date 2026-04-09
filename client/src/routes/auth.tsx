@@ -18,11 +18,8 @@ function AuthRoute() {
 	const navigate = useNavigate({ from: "/auth" });
 
 	return (
-		<div className="flex min-h-screen items-center justify-center bg-background p-6">
-			<div className="flex flex-col items-center gap-3 text-center text-muted-foreground">
-				<p>Please login or signup to view events.</p>
-				<AuthComponent onAuthSuccess={() => navigate({ to: "/dashboard" })} />
-			</div>
+		<div className="min-h-screen flex items-center justify-center bg-[#0b0b0b] px-4">
+			<AuthComponent onAuthSuccess={() => navigate({ to: "/dashboard" })} />
 		</div>
 	);
 }

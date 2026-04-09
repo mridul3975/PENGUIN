@@ -4,7 +4,7 @@
 	"version": "1.0.0",
 	"type": "module",
 	"scripts": {
-		"dev": "bun check && bunx --bun vite",
+		"dev": "vite",
 		"build": "bun check && tsc -b && vite build",
 		"check": "bunx --bun biome check --write",
 		"check-types": "tsc --noEmit",
