@@ -148,7 +148,7 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 					<button
 						type="submit"
 						disabled={isBusy}
-						className="mt-1 flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition duration-200 hover:scale-[1.02] hover:bg-[linear-gradient(135deg,#000000,#3c3b3b)] disabled:cursor-not-allowed disabled:opacity-70"
+						className="mt-1 flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground transition duration-200 hover:scale-[1.02] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
 					>
 						{isBusy
 							? isSignup

@@ -1,6 +1,7 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { useState } from "react";
+import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Loader } from "@/components/custom/Loader";
 import { Button } from "@/components/ui/button";
 import { fetchMe, useAuth } from "@/hooks/api/use-auth";
@@ -34,7 +35,11 @@ function ProtectedHomeRoute() {
 	}
 
 	return (
-		<div className="app-page">
+		<div className="app-page relative">
+			<div className="absolute right-4 top-4 sm:right-6 sm:top-6">
+				<ThemeToggle />
+			</div>
+
 			<div className="app-shell">
 				{/* Header */}
 				<div className="app-hero">

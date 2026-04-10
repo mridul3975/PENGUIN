@@ -81,6 +81,45 @@
 	--sidebar-ring: rgb(27 28 26 / 22%);
 }
 
+html[data-theme="dark"] {
+	--background: #09090b;
+	--foreground: #f4f4f2;
+	--card: rgba(18, 19, 22, 0.82);
+	--card-foreground: #f4f4f2;
+	--popover: rgba(14, 15, 18, 0.94);
+	--popover-foreground: #f4f4f2;
+	--primary: #f4f4f2;
+	--primary-foreground: #0b0c0d;
+	--secondary: rgba(255, 255, 255, 0.08);
+	--secondary-foreground: #f4f4f2;
+	--muted: #1c1d21;
+	--muted-foreground: #b1b1b4;
+	--accent: #1c1d21;
+	--accent-foreground: #f4f4f2;
+	--destructive: #ef6353;
+	--border: rgb(255 255 255 / 10%);
+	--input: rgb(255 255 255 / 12%);
+	--ring: rgb(255 255 255 / 18%);
+	--chart-1: #f4f4f2;
+	--chart-2: #dadad8;
+	--chart-3: #b7b7ba;
+	--chart-4: #8d8e93;
+	--chart-5: #a4a4a4;
+	--sidebar: #09090b;
+	--sidebar-foreground: #f4f4f2;
+	--sidebar-primary: #f4f4f2;
+	--sidebar-primary-foreground: #0b0c0d;
+	--sidebar-accent: #1c1d21;
+	--sidebar-accent-foreground: #f4f4f2;
+	--sidebar-border: rgb(255 255 255 / 10%);
+	--sidebar-ring: rgb(255 255 255 / 18%);
+	color-scheme: dark;
+	background:
+		radial-gradient(circle at top right, rgb(255 255 255 / 8%), transparent 30%),
+		radial-gradient(circle at left center, rgb(140 140 150 / 10%), transparent 24%),
+		linear-gradient(180deg, #0c0d10 0%, #09090b 52%, #070708 100%);
+}
+
 @layer base {
 	* {
 		@apply border-border outline-ring/50;

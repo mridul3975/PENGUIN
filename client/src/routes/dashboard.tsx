@@ -6,12 +6,14 @@ import {
 	useNavigate,
 	useRouteContext,
 } from "@tanstack/react-router";
-import { Bell, MoonStar, Plus, Search, Settings, SunMedium, X } from "lucide-react";
+import { Bell, Plus, Search, Settings, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Loader } from "@/components/custom/Loader";
 import { fetchMe } from "@/hooks/api/use-auth";
 import type { EventSuccessData } from "@/hooks/api/use-event";
 import { useEvents } from "@/hooks/api/use-event";
+import { useThemeMode } from "@/hooks/use-theme-mode";
 import { DashboardStats } from "./-comp/dashboard/dashboard-stats";
 import { fetchEventStats } from "./-comp/dashboard/event-stats";
 
@@ -48,25 +50,12 @@ function DashboardLayout() {
 	};
 	const navigate1 = useNavigate({ from: "/dashboard" });
 	const navigate2 = useNavigate({ from: "/dashboard" });
-	const [darkMode, setDarkMode] = useState(() => {
-		if (typeof window === "undefined") {
-			return false;
-		}
-
-		return window.localStorage.getItem("dashboard-theme") === "dark";
-	});
+	const { theme, isDark } = useThemeMode();
 
 	const { getByName } = useEvents();
 	const [searchInput, setSearchInput] = useState("");
 	const [showSearchResults, setShowSearchResults] = useState(false);
 	const [searchResults, setSearchResults] = useState<EventSuccessData[]>([]);
-
-	useEffect(() => {
-		window.localStorage.setItem(
-			"dashboard-theme",
-			darkMode ? "dark" : "light",
-		);
-	}, [darkMode]);
 
 	useEffect(() => {
 		if (searchInput.trim()) {
@@ -79,7 +68,7 @@ function DashboardLayout() {
 		}
 	}, [searchInput, getByName.data]);
 
-	const chartColors = darkMode
+	const chartColors = isDark
 		? {
 			grid: "#2f3138",
 			revenue: "#f4f4f2",
@@ -96,7 +85,7 @@ function DashboardLayout() {
 		};
 
 	return (
-		<div className="dashboard-shell app-page py-4" data-theme={darkMode ? "dark" : "light"}>
+		<div className="dashboard-shell app-page py-4" data-theme={theme}>
 			<div className="app-shell space-y-6">
 				{/* Top nav */}
 				<div className="app-card flex flex-col gap-4 px-5 py-4 backdrop-blur-sm lg:flex-row lg:items-center lg:justify-between">
@@ -198,15 +187,7 @@ function DashboardLayout() {
 							<Settings className="h-4 w-4" />
 						</button>
 
-						<button
-							type="button"
-							onClick={() => setDarkMode((prev) => !prev)}
-							className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground transition hover:bg-secondary"
-							aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-						>
-							{darkMode ? <SunMedium className="h-4 w-4" /> : <MoonStar className="h-4 w-4" />}
-							<span className="hidden sm:inline">{darkMode ? "Light" : "Dark"}</span>
-						</button>
+						<ThemeToggle showLabel className="px-3" />
 
 						<Link
 							to="/user-profile"
