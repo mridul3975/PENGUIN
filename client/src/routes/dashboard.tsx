@@ -108,12 +108,7 @@ function DashboardLayout() {
 							>
 								Events
 							</button>
-							<a
-								href="#"
-								className="text-sm font-medium text-muted-foreground transition hover:text-foreground"
-							>
-								Analytics
-							</a>
+
 						</nav>
 					</div>
 

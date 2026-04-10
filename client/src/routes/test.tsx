@@ -1,5 +1,4 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { Search } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Loader } from "@/components/custom/Loader";
@@ -49,7 +48,7 @@ function ProtectedHomeRoute() {
 					</p>
 				</div>
 
-				{/* Filters and Search */}
+				{/* Filters */}
 				<div className="app-toolbar">
 					<div className="app-chip-group">
 						<button
@@ -91,14 +90,6 @@ function ProtectedHomeRoute() {
 					</div>
 
 					<div className="flex items-center gap-4">
-						<div className="app-search-wrap">
-							<Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-							<input
-								type="text"
-								placeholder="Search parameters..."
-								className="app-search-input"
-							/>
-						</div>
 						<button className="app-inline-note">
 							VIEW <span className="ml-1 font-bold">12 per page</span>
 						</button>
