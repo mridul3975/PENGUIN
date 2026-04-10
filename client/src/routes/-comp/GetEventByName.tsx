@@ -10,10 +10,23 @@ import { EventComponent } from "./EventComponent";
 
 const IMAGE_URLS = ["/images/1.png", "/images/2.jpg", "/images/3.jpg", "/images/4.jpg", "/images/5.jpg"];
 
-export function GetEventByName() {
+export function GetEventByName({
+	searchQuery,
+	hideInput = false,
+}: {
+	searchQuery?: string;
+	hideInput?: boolean;
+}) {
 	const { getByName } = useEvents();
 	const [currentUserId, setCurrentUserId] = useState<number | null>(null);
 	const { data, params } = getByName;
+
+	useEffect(() => {
+		if (searchQuery === undefined) {
+			return;
+		}
+		params.setName(searchQuery);
+	}, [searchQuery, params]);
 
 	useEffect(() => {
 		void (async () => {
@@ -29,12 +42,14 @@ export function GetEventByName() {
 	return (
 		<div className="event-list-layout">
 			<div className="flex flex-wrap items-end gap-4">
-				<Input
-					type="text"
-					placeholder="Event Name"
-					value={params.name ?? ""}
-					onChange={(e) => params.setName(e.target.value)}
-				/>
+				{!hideInput && (
+					<Input
+						type="text"
+						placeholder="Event Name"
+						value={params.name ?? ""}
+						onChange={(e) => params.setName(e.target.value)}
+					/>
+				)}
 				<PaginationControls
 					page={params.page}
 					limit={params.limit}

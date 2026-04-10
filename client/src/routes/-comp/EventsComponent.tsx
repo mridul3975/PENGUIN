@@ -7,15 +7,20 @@ import { GetEventByName } from "./GetEventByName";
 
 interface EventsComponentProps {
 	activeFilter: string;
+	searchQuery?: string;
 }
 
-export default function EventsComponent({ activeFilter }: EventsComponentProps) {
+export default function EventsComponent({ activeFilter, searchQuery }: EventsComponentProps) {
 	return (
 		<>
 			{activeFilter === "all" && <GetAllEvent />}
-			{activeFilter === "genre" && <GetEventByGenre />}
+			{activeFilter === "genre" && (
+				<GetEventByGenre searchQuery={searchQuery} hideInput />
+			)}
 			{activeFilter === "id" && <GetEventById />}
-			{activeFilter === "name" && <GetEventByName />}
+			{activeFilter === "name" && (
+				<GetEventByName searchQuery={searchQuery} hideInput />
+			)}
 		</>
 	);
 }
