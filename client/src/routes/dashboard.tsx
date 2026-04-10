@@ -6,7 +6,7 @@ import {
 	useNavigate,
 	useRouteContext,
 } from "@tanstack/react-router";
-import { Bell, Plus, Search, Settings, X } from "lucide-react";
+import { Plus, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Loader } from "@/components/custom/Loader";
@@ -167,20 +167,6 @@ function DashboardLayout() {
 								</div>
 							)}
 						</div>
-
-						<button
-							type="button"
-							className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-foreground transition hover:bg-secondary"
-						>
-							<Bell className="h-4 w-4" />
-						</button>
-
-						<button
-							type="button"
-							className="grid h-10 w-10 place-items-center rounded-full border border-border bg-card text-foreground transition hover:bg-secondary"
-						>
-							<Settings className="h-4 w-4" />
-						</button>
 
 						<ThemeToggle showLabel className="px-3" />
 

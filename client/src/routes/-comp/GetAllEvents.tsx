@@ -1,5 +1,4 @@
 import { Link } from "@tanstack/react-router";
-import { Loader } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PaginationControls } from "@/components/custom/Pagination";
 import { Button } from "@/components/ui/button";
@@ -13,7 +12,7 @@ const IMAGE_URLS = ["/images/1.png", "/images/2.jpg", "/images/3.jpg", "/images/
 export function GetAllEvent() {
 	const { getAllEvents } = useEvents();
 	const [currentUserId, setCurrentUserId] = useState<number | null>(null);
-	const { data, refetch, params } = getAllEvents;
+	const { data, params } = getAllEvents;
 
 	useEffect(() => {
 		void (async () => {
@@ -29,14 +28,6 @@ export function GetAllEvent() {
 	return (
 		<div className="event-list-layout">
 			<div className="flex flex-wrap gap-4">
-				<Button onClick={refetch} disabled={getAllEvents.isLoading}>
-					{getAllEvents.isLoading ? (
-						<Loader className="animate-spin" />
-					) : (
-						"Fetch Events"
-					)}
-				</Button>
-
 				<PaginationControls
 					page={params.page}
 					limit={params.limit}

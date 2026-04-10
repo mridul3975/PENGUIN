@@ -108,17 +108,7 @@ function ProtectedHomeRoute() {
 
 				{/* Filters */}
 				<div className="app-toolbar">
-					<div className="app-chip-group">
-						<button
-							onClick={() => setActiveFilter("all")}
-							className={`app-chip ${activeFilter === "all"
-								? "app-chip-active"
-								: ""
-								}`}
-						>
-							All Events
-						</button>
-					</div>
+					<div className="app-chip-group" />
 
 					<div className="flex items-center gap-3">
 						<button className="app-inline-note">
