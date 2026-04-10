@@ -13,17 +13,17 @@ export type EventSuccessData = {
 
 export type EventSuccessresponse =
 	| {
-			status: "success";
-			data: EventSuccessData;
-	  }
+		status: "success";
+		data: EventSuccessData;
+	}
 	| {
-			status: "error";
-			message: string;
-			error: {
-				data: Record<string, string>;
-				type: string;
-			};
-	  };
+		status: "error";
+		message: string;
+		error: {
+			data: Record<string, string>;
+			type: string;
+		};
+	};
 
 export type CreateEventInput = {
 	title: string;
@@ -54,7 +54,7 @@ export type MakePaymentInput = {
 export function useGetEvents() {
 	const [data, setData] = useState<null | EventSuccessData[]>(null);
 	const [page, setPage] = useState(1);
-	const [limit, setLimit] = useState(5);
+	const [limit, setLimit] = useState(6);
 	const [isLoading, setIsLoading] = useState(false);
 
 	const fetchEvents = useCallback(async () => {

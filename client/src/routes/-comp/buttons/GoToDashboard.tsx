@@ -7,7 +7,7 @@ export function GoToDashboardButton() {
 	return (
 		<Button
 			onClick={() => navigate({ to: "/dashboard" })}
-			className="px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700"
+			className="px-4 py-2 rounded bg-black text-white hover:bg-gray-500"
 		>
 			Go to Dashboard
 		</Button>
