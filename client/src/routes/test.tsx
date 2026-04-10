@@ -55,8 +55,8 @@ function ProtectedHomeRoute() {
 						<button
 							onClick={() => setActiveFilter("all")}
 							className={`app-chip ${activeFilter === "all"
-									? "app-chip-active"
-									: ""
+								? "app-chip-active"
+								: ""
 								}`}
 						>
 							All Events
@@ -64,8 +64,8 @@ function ProtectedHomeRoute() {
 						<button
 							onClick={() => setActiveFilter("genre")}
 							className={`app-chip ${activeFilter === "genre"
-									? "app-chip-active"
-									: ""
+								? "app-chip-active"
+								: ""
 								}`}
 						>
 							By Genre
@@ -73,8 +73,8 @@ function ProtectedHomeRoute() {
 						<button
 							onClick={() => setActiveFilter("id")}
 							className={`app-chip ${activeFilter === "id"
-									? "app-chip-active"
-									: ""
+								? "app-chip-active"
+								: ""
 								}`}
 						>
 							By ID
@@ -82,8 +82,8 @@ function ProtectedHomeRoute() {
 						<button
 							onClick={() => setActiveFilter("name")}
 							className={`app-chip ${activeFilter === "name"
-									? "app-chip-active"
-									: ""
+								? "app-chip-active"
+								: ""
 								}`}
 						>
 							By Name

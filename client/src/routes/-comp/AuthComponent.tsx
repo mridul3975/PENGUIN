@@ -61,8 +61,8 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 						onClick={() => setMode("signup")}
 						disabled={isBusy}
 						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${isSignup
-								? "text-primary-foreground"
-								: "text-muted-foreground hover:text-foreground"
+							? "text-primary-foreground"
+							: "text-muted-foreground hover:text-foreground"
 							}`}
 					>
 						Sign up
@@ -73,8 +73,8 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 						onClick={() => setMode("login")}
 						disabled={isBusy}
 						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${!isSignup
-								? "text-primary-foreground"
-								: "text-muted-foreground hover:text-foreground"
+							? "text-primary-foreground"
+							: "text-muted-foreground hover:text-foreground"
 							}`}
 					>
 						Login
@@ -85,8 +85,8 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				<div className="mt-6 space-y-4">
 					<div
 						className={`grid transition-all duration-300 ease-out ${isSignup
-								? "grid-rows-[1fr] opacity-100"
-								: "grid-rows-[0fr] opacity-0"
+							? "grid-rows-[1fr] opacity-100"
+							: "grid-rows-[0fr] opacity-0"
 							}`}
 					>
 						<div className="overflow-hidden">
