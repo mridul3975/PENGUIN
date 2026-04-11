@@ -105,8 +105,8 @@ router.post("/signup", async (req, res) => {
 		if (token) {
 			res.cookie("token", token, {
 				httpOnly: true,
-				secure: false,
-				sameSite: "lax",
+				secure: process.env.NODE_ENV === "production" ? true : false,
+				sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 			});
 			return res.json({ status: "success", data: safeUser });
 		} else {
@@ -154,8 +154,8 @@ router.post(
 
 		res.cookie("token", jwtToken, {
 			httpOnly: true,
-			secure: false,
-			sameSite: "lax",
+			secure: process.env.NODE_ENV === "production" ? true : false,
+			sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 		});
 
 		res.json({ status: "success" });
@@ -167,8 +167,8 @@ router.post(
 	tryCatch(async (_req, res) => {
 		res.clearCookie("token", {
 			httpOnly: true,
-			secure: false,
-			sameSite: "lax",
+			secure: process.env.NODE_ENV === "production" ? true : false,
+			sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 		});
 		res.json({ status: "success" });
 	}),
