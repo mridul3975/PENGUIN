@@ -81,9 +81,8 @@ router.get(
 );
 
 // /user/signup => POST => Create new user
-router.post(
-	"/signup",
-	tryCatch(async (req, res) => {
+router.post("/signup", async (req, res) => {
+	try {
 		const parsed = validateInput(signupSchema, req.body);
 
 		// 2. Check if user exists
@@ -113,8 +112,34 @@ router.post(
 		} else {
 			throw new RouteError("Invalid token", 403);
 		}
-	}),
-);
+	} catch (err: any) {
+		// Handle custom route errors
+		if (err instanceof RouteError) {
+			return res.status(err.statusCode).json({ status: "error", message: err.message });
+		}
+
+		// Handle validation errors
+		if (err.name === "ValidationError") {
+			return res.status(400).json({ status: "error", message: err.message });
+		}
+
+		// Handle database errors (Postgres, etc.)
+		if (err.code && err.code.startsWith("P")) {
+			// Example: Postgres error codes start with 'P'
+			return res.status(500).json({
+				status: "error",
+				message: "Database error",
+				details: err.message,
+				code: err.code,
+			});
+		}
+
+		// Fallback for unexpected errors
+		console.error("Unexpected error:", err);
+		return res.status(500).json({ status: "error", message: "Internal server error", details: err.message });
+	}
+});
+
 
 // /user/login => POST => Login for existing users
 router.post(
