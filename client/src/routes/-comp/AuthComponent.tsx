@@ -53,17 +53,19 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				<div className="auth-segment">
 					<span
 						aria-hidden="true"
-						className={`auth-segment-slider ${isSignup ? "translate-x-0" : "translate-x-full"
-							}`}
+						className={`auth-segment-slider ${
+							isSignup ? "translate-x-0" : "translate-x-full"
+						}`}
 					/>
 					<button
 						type="button"
 						onClick={() => setMode("signup")}
 						disabled={isBusy}
-						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${isSignup
-							? "text-primary-foreground"
-							: "text-muted-foreground hover:text-foreground"
-							}`}
+						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${
+							isSignup
+								? "text-primary-foreground"
+								: "text-muted-foreground hover:text-foreground"
+						}`}
 					>
 						Sign up
 					</button>
@@ -72,10 +74,11 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 						type="button"
 						onClick={() => setMode("login")}
 						disabled={isBusy}
-						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${!isSignup
-							? "text-primary-foreground"
-							: "text-muted-foreground hover:text-foreground"
-							}`}
+						className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors duration-300 ${
+							!isSignup
+								? "text-primary-foreground"
+								: "text-muted-foreground hover:text-foreground"
+						}`}
 					>
 						Login
 					</button>
@@ -84,15 +87,17 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 				{/* Form fields */}
 				<div className="mt-6 space-y-4">
 					<div
-						className={`grid transition-all duration-300 ease-out ${isSignup
-							? "grid-rows-[1fr] opacity-100"
-							: "grid-rows-[0fr] opacity-0"
-							}`}
+						className={`grid transition-all duration-300 ease-out ${
+							isSignup
+								? "grid-rows-[1fr] opacity-100"
+								: "grid-rows-[0fr] opacity-0"
+						}`}
 					>
 						<div className="overflow-hidden">
 							<div
-								className={`space-y-2 pb-4 transition-all duration-300 ease-out ${isSignup ? "translate-y-0" : "-translate-y-1"
-									}`}
+								className={`space-y-2 pb-4 transition-all duration-300 ease-out ${
+									isSignup ? "translate-y-0" : "-translate-y-1"
+								}`}
 							>
 								<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
 									Username

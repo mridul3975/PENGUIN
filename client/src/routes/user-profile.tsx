@@ -98,7 +98,9 @@ function UserProfilePage() {
 								<h1 className="text-3xl font-semibold tracking-tight text-foreground">
 									{routeContext.me.name}
 								</h1>
-								<p className="text-sm text-muted-foreground">{routeContext.me.email}</p>
+								<p className="text-sm text-muted-foreground">
+									{routeContext.me.email}
+								</p>
 								<p className="text-xs uppercase tracking-wide text-muted-foreground">
 									{routeContext.me.role}
 								</p>
@@ -125,7 +127,11 @@ function UserProfilePage() {
 								Help
 							</Button>
 
-							<Button type="button" onClick={handleLogout} className="rounded-full">
+							<Button
+								type="button"
+								onClick={handleLogout}
+								className="rounded-full"
+							>
 								<LogOut className="h-4 w-4" />
 								Log Out
 							</Button>
@@ -135,7 +141,9 @@ function UserProfilePage() {
 
 				<div className="grid gap-6 lg:grid-cols-2">
 					<section className="app-card p-5 sm:p-6">
-						<h2 className="text-xl font-semibold text-foreground">Your Events</h2>
+						<h2 className="text-xl font-semibold text-foreground">
+							Your Events
+						</h2>
 						<p className="mt-1 text-sm text-muted-foreground">
 							Events you created as a host.
 						</p>
@@ -161,11 +169,17 @@ function UserProfilePage() {
 									>
 										<div className="flex items-start justify-between gap-4">
 											<div>
-												<p className="font-semibold text-foreground">{event.title}</p>
-												<p className="mt-1 text-sm text-muted-foreground">{event.genre}</p>
+												<p className="font-semibold text-foreground">
+													{event.title}
+												</p>
+												<p className="mt-1 text-sm text-muted-foreground">
+													{event.genre}
+												</p>
 											</div>
 											<div className="text-right">
-												<p className="font-semibold text-foreground">₹{event.price}</p>
+												<p className="font-semibold text-foreground">
+													₹{event.price}
+												</p>
 												<p className="text-xs text-muted-foreground">
 													{event.totaltickets} tickets
 												</p>
@@ -176,7 +190,9 @@ function UserProfilePage() {
 						</div>
 					</section>
 					<section className="app-card p-5 sm:p-6">
-						<h2 className="text-xl font-semibold text-foreground">Booked Events</h2>
+						<h2 className="text-xl font-semibold text-foreground">
+							Booked Events
+						</h2>
 						<p className="mt-1 text-sm text-muted-foreground">
 							Events you have booked.
 						</p>
@@ -184,7 +200,8 @@ function UserProfilePage() {
 						<div className="mt-4 rounded-2xl border border-border bg-secondary p-4 text-sm text-muted-foreground">
 							Booked events list UI is ready.
 							<br />
-							Connect this section when a booked-events read endpoint is exposed.
+							Connect this section when a booked-events read endpoint is
+							exposed.
 						</div>
 					</section>
 				</div>
@@ -192,4 +209,3 @@ function UserProfilePage() {
 		</div>
 	);
 }
-

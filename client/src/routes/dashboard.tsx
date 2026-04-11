@@ -8,8 +8,8 @@ import {
 } from "@tanstack/react-router";
 import { Plus, Search, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Loader } from "@/components/custom/Loader";
+import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { fetchMe } from "@/hooks/api/use-auth";
 import type { EventSuccessData } from "@/hooks/api/use-event";
 import { useEvents } from "@/hooks/api/use-event";
@@ -70,19 +70,19 @@ function DashboardLayout() {
 
 	const chartColors = isDark
 		? {
-			grid: "#2f3138",
-			revenue: "#f4f4f2",
-			events: "#bdbdbd",
-			revenueFill: "#f4f4f2",
-			text: "#d8d8d6",
-		}
+				grid: "#2f3138",
+				revenue: "#f4f4f2",
+				events: "#bdbdbd",
+				revenueFill: "#f4f4f2",
+				text: "#d8d8d6",
+			}
 		: {
-			grid: "#dfd6ca",
-			revenue: "#111111",
-			events: "#c8733b",
-			revenueFill: "#111111",
-			text: "#7d746d",
-		};
+				grid: "#dfd6ca",
+				revenue: "#111111",
+				events: "#c8733b",
+				revenueFill: "#111111",
+				text: "#7d746d",
+			};
 
 	return (
 		<div className="dashboard-shell app-page py-4" data-theme={theme}>
@@ -108,7 +108,6 @@ function DashboardLayout() {
 							>
 								Events
 							</button>
-
 						</nav>
 					</div>
 
@@ -261,7 +260,11 @@ function DashboardLayout() {
 												stopColor={chartColors.revenueFill}
 												stopOpacity="0.10"
 											/>
-											<stop offset="100%" stopColor={chartColors.revenueFill} stopOpacity="0" />
+											<stop
+												offset="100%"
+												stopColor={chartColors.revenueFill}
+												stopOpacity="0"
+											/>
 										</linearGradient>
 									</defs>
 

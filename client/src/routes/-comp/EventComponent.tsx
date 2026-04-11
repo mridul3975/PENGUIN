@@ -1,5 +1,5 @@
-import type { EventSuccessData } from "@/hooks/api/use-event";
 import { Calendar, Music } from "lucide-react";
+import type { EventSuccessData } from "@/hooks/api/use-event";
 
 interface EventComponentProps {
 	event: EventSuccessData & { imageUrl?: string };
@@ -10,7 +10,11 @@ export function EventComponent({ event }: EventComponentProps) {
 		<div key={event.eventid} className="event-card">
 			{/* Event Image */}
 			{event.imageUrl ? (
-				<img src={event.imageUrl} alt={event.title} className="event-card-image" />
+				<img
+					src={event.imageUrl}
+					alt={event.title}
+					className="event-card-image"
+				/>
 			) : (
 				<div className="event-card-image bg-linear-to-br from-secondary to-muted" />
 			)}

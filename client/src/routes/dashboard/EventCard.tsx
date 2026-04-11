@@ -34,7 +34,8 @@ export function EventCard({ event }: { event: EventSuccessData }) {
 					<strong className="text-foreground">Price:</strong> INR {event.price}
 				</p>
 				<p>
-					<strong className="text-foreground">Tickets:</strong> {event.totaltickets}
+					<strong className="text-foreground">Tickets:</strong>{" "}
+					{event.totaltickets}
 				</p>
 			</CardContent>
 		</Card>

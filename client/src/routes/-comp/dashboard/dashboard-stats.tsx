@@ -5,12 +5,12 @@ export function DashboardStats({
 	data,
 }: {
 	data:
-	| {
-		totalEvents: number;
-		totalTickets: number;
-		totalRevenue: number;
-	}
-	| undefined;
+		| {
+				totalEvents: number;
+				totalTickets: number;
+				totalRevenue: number;
+		  }
+		| undefined;
 }) {
 	const revenue = data?.totalRevenue;
 	const revenueLabel =

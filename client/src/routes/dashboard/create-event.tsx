@@ -49,10 +49,7 @@ function RouteComponent() {
 
 	return (
 		<div className="mx-auto w-full max-w-3xl px-2 py-2">
-			<form
-				className="app-card px-5 py-6 sm:px-6"
-				onSubmit={handleSubmit}
-			>
+			<form className="app-card px-5 py-6 sm:px-6" onSubmit={handleSubmit}>
 				<div className="mb-6">
 					<h3 className="text-2xl font-semibold tracking-tight text-foreground">
 						Create Event

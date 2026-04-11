@@ -1,7 +1,7 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Loader } from "@/components/custom/Loader";
+import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { fetchMe, useAuth } from "@/hooks/api/use-auth";
 import type { EventSuccessData } from "@/hooks/api/use-event";
@@ -86,8 +86,8 @@ function ProtectedHomeRoute() {
 								Discover Events Near You
 							</h1>
 							<p className="mx-auto max-w-2xl text-base leading-7 text-white/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)] sm:text-lg">
-								Scroll through featured events, switch between name and genre search, and
-								find what you want from the landing page.
+								Scroll through featured events, switch between name and genre
+								search, and find what you want from the landing page.
 							</p>
 						</div>
 
@@ -122,7 +122,11 @@ function ProtectedHomeRoute() {
 				{/* Footer */}
 				<div className="app-section-divider flex flex-col items-center gap-4">
 					<GoToDashboardButton />
-					<Button onClick={() => void handleLogout()} disabled={logout.isLoading} variant="outline">
+					<Button
+						onClick={() => void handleLogout()}
+						disabled={logout.isLoading}
+						variant="outline"
+					>
 						{logout.isLoading ? "Logging out..." : "Logout"}
 					</Button>
 				</div>

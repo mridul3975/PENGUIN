@@ -8,7 +8,13 @@ import { useEvents } from "@/hooks/api/use-event";
 import { DeleteEventComponent } from "./buttons/delete_event";
 import { EventComponent } from "./EventComponent";
 
-const IMAGE_URLS = ["/images/1.png", "/images/2.jpg", "/images/3.jpg", "/images/4.jpg", "/images/5.jpg"];
+const IMAGE_URLS = [
+	"/images/1.png",
+	"/images/2.jpg",
+	"/images/3.jpg",
+	"/images/4.jpg",
+	"/images/5.jpg",
+];
 
 export function GetEventByName({
 	searchQuery,

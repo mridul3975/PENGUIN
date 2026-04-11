@@ -126,17 +126,19 @@ function RouteComponent() {
 					>
 						<span className="mr-2 text-sm">{isExpanded ? "Hide" : "Show"}</span>
 						<ChevronDown
-							className={`h-4 w-4 transition-transform duration-300 ${isExpanded ? "rotate-180" : "rotate-0"
-								}`}
+							className={`h-4 w-4 transition-transform duration-300 ${
+								isExpanded ? "rotate-180" : "rotate-0"
+							}`}
 						/>
 					</Button>
 				</div>
 			</CardHeader>
 			<CardContent
-				className={`space-y-4 overflow-hidden transition-all duration-300 ${isExpanded
+				className={`space-y-4 overflow-hidden transition-all duration-300 ${
+					isExpanded
 						? "max-h-[72vh] pt-6 opacity-100"
 						: "max-h-0 pt-0 opacity-0"
-					}`}
+				}`}
 			>
 				{isLoading ? (
 					<div className="flex items-center gap-2 text-muted-foreground">
@@ -156,11 +158,7 @@ function RouteComponent() {
 								>
 									<EventComponent event={event} />
 									<div className="flex flex-wrap gap-2">
-										<Button
-											asChild
-											variant="outline"
-											className="rounded-full"
-										>
+										<Button asChild variant="outline" className="rounded-full">
 											<Link
 												to="/event/$eventID"
 												params={{ eventID: String(event.eventid) }}

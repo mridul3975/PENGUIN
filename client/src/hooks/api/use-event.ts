@@ -13,17 +13,17 @@ export type EventSuccessData = {
 
 export type EventSuccessresponse =
 	| {
-		status: "success";
-		data: EventSuccessData;
-	}
+			status: "success";
+			data: EventSuccessData;
+	  }
 	| {
-		status: "error";
-		message: string;
-		error: {
-			data: Record<string, string>;
-			type: string;
-		};
-	};
+			status: "error";
+			message: string;
+			error: {
+				data: Record<string, string>;
+				type: string;
+			};
+	  };
 
 export type CreateEventInput = {
 	title: string;

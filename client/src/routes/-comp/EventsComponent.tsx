@@ -10,7 +10,10 @@ interface EventsComponentProps {
 	searchQuery?: string;
 }
 
-export default function EventsComponent({ activeFilter, searchQuery }: EventsComponentProps) {
+export default function EventsComponent({
+	activeFilter,
+	searchQuery,
+}: EventsComponentProps) {
 	return (
 		<>
 			{activeFilter === "all" && <GetAllEvent />}
