@@ -16,6 +16,8 @@ import { useEvents } from "@/hooks/api/use-event";
 import { useThemeMode } from "@/hooks/use-theme-mode";
 import { DashboardStats } from "./-comp/dashboard/dashboard-stats";
 import { fetchEventStats } from "./-comp/dashboard/event-stats";
+import graphBlackVideo from "./-comp/img/graph black.mp4";
+import graphWhiteVideo from "./-comp/img/graph white.mp4";
 
 export type DashboardData = {
 	me: { id: number; email: string; role: string; age: number };
@@ -66,23 +68,9 @@ function DashboardLayout() {
 			setShowSearchResults(false);
 			setSearchResults([]);
 		}
-	}, [searchInput, getByName.data]);
+	}, [searchInput, getByName.data, getByName.params.setName]);
 
-	const chartColors = isDark
-		? {
-				grid: "#2f3138",
-				revenue: "#f4f4f2",
-				events: "#bdbdbd",
-				revenueFill: "#f4f4f2",
-				text: "#d8d8d6",
-			}
-		: {
-				grid: "#dfd6ca",
-				revenue: "#111111",
-				events: "#c8733b",
-				revenueFill: "#111111",
-				text: "#7d746d",
-			};
+	const graphVideoSrc = isDark ? graphBlackVideo : graphWhiteVideo;
 
 	return (
 		<div className="dashboard-shell app-page py-4" data-theme={theme}>
@@ -95,12 +83,12 @@ function DashboardLayout() {
 						</div>
 
 						<nav className="hidden items-center gap-7 md:flex">
-							<a
-								href="#"
+							<button
+								type="button"
 								className="border-b border-current pb-1 text-sm font-serif font-medium text-foreground"
 							>
 								Dashboard
-							</a>
+							</button>
 							<button
 								type="button"
 								onClick={() => navigate2({ to: "/test" })}
@@ -232,136 +220,22 @@ function DashboardLayout() {
 								</p>
 							</div>
 
-							<div className="flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
-								<span className="inline-flex items-center gap-2">
-									<span className="h-2.5 w-2.5 rounded-full bg-chart-1" />
-									Revenue
-								</span>
-								<span className="inline-flex items-center gap-2">
-									<span className="h-2.5 w-2.5 rounded-full bg-chart-5" />
-									Events
-								</span>
+							<div className="text-xs font-medium text-muted-foreground">
+								Theme graph preview
 							</div>
 						</div>
 
 						<div className="px-4 pb-4 pt-4 sm:px-6 sm:pb-6">
-							<div className="rounded-[26px] border border-border bg-secondary p-3 sm:p-5">
-								<svg viewBox="0 0 1000 460" className="h-80 w-full">
-									<defs>
-										<linearGradient
-											id="revenueFill"
-											x1="0"
-											y1="0"
-											x2="0"
-											y2="1"
-										>
-											<stop
-												offset="0%"
-												stopColor={chartColors.revenueFill}
-												stopOpacity="0.10"
-											/>
-											<stop
-												offset="100%"
-												stopColor={chartColors.revenueFill}
-												stopOpacity="0"
-											/>
-										</linearGradient>
-									</defs>
-
-									{/* Grid */}
-									<g stroke={chartColors.grid} strokeWidth="1" opacity="0.85">
-										<line x1="70" y1="70" x2="930" y2="70" />
-										<line x1="70" y1="140" x2="930" y2="140" />
-										<line x1="70" y1="210" x2="930" y2="210" />
-										<line x1="70" y1="280" x2="930" y2="280" />
-										<line x1="70" y1="350" x2="930" y2="350" />
-									</g>
-
-									{/* Revenue area */}
-									<path
-										d="M70 330 C160 300, 210 285, 280 250 S420 200, 500 185 S650 155, 740 130 S860 110, 930 95 L930 380 L70 380 Z"
-										fill="url(#revenueFill)"
-									/>
-
-									{/* Revenue line */}
-									<path
-										d="M70 330 C160 300, 210 285, 280 250 S420 200, 500 185 S650 155, 740 130 S860 110, 930 95"
-										fill="none"
-										stroke={chartColors.revenue}
-										strokeWidth="4"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-
-									{/* Events attended line */}
-									<path
-										d="M70 360 C160 350, 220 340, 280 325 S430 300, 500 285 S650 255, 740 230 S860 205, 930 190"
-										fill="none"
-										stroke={chartColors.events}
-										strokeWidth="4"
-										strokeLinecap="round"
-										strokeLinejoin="round"
-									/>
-
-									{/* Points */}
-									{[
-										[70, 330],
-										[280, 250],
-										[500, 185],
-										[740, 130],
-										[930, 95],
-									].map(([x, y], i) => (
-										<circle
-											key={`rev-${i}`}
-											cx={x}
-											cy={y}
-											r="5"
-											fill={chartColors.revenue}
-											stroke="var(--card)"
-											strokeWidth="3"
-										/>
-									))}
-
-									{[
-										[70, 360],
-										[280, 325],
-										[500, 285],
-										[740, 230],
-										[930, 190],
-									].map(([x, y], i) => (
-										<circle
-											key={`evt-${i}`}
-											cx={x}
-											cy={y}
-											r="5"
-											fill={chartColors.events}
-											stroke="var(--card)"
-											strokeWidth="3"
-										/>
-									))}
-
-									{/* X labels */}
-									<g fill={chartColors.text} fontSize="14" fontWeight="500">
-										<text x="70" y="418" textAnchor="middle">
-											Jan
-										</text>
-										<text x="240" y="418" textAnchor="middle">
-											Feb
-										</text>
-										<text x="410" y="418" textAnchor="middle">
-											Mar
-										</text>
-										<text x="580" y="418" textAnchor="middle">
-											Apr
-										</text>
-										<text x="750" y="418" textAnchor="middle">
-											May
-										</text>
-										<text x="930" y="418" textAnchor="middle">
-											Jun
-										</text>
-									</g>
-								</svg>
+							<div className="overflow-hidden rounded-[26px] border border-border bg-secondary">
+								<video
+									key={graphVideoSrc}
+									src={graphVideoSrc}
+									autoPlay
+									loop
+									muted
+									playsInline
+									className="h-80 w-full object-cover"
+								/>
 							</div>
 						</div>
 					</div>

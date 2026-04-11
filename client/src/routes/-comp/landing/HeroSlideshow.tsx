@@ -54,7 +54,7 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 		}, 4000);
 
 		return () => window.clearInterval(timer);
-	}, []);
+	}, [slides.length]);
 
 	function goToSlide(index: number) {
 		setActiveIndex((index + slides.length) % slides.length);

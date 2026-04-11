@@ -106,7 +106,7 @@ function ProtectedHomeRoute() {
 							? `Showing ${visibleEvents.length} matching events`
 							: `Showing all ${visibleEvents.length} events`}
 					</p>
-					<button className="app-inline-note">
+					<button type="button" className="app-inline-note">
 						VIEW <span className="ml-1 font-bold">12 per page</span>
 					</button>
 				</div>

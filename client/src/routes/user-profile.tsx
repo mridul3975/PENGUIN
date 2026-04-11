@@ -55,7 +55,7 @@ function UserProfilePage() {
 
 				setMyEvents(Array.isArray(parsed.data) ? parsed.data : []);
 				setIsLoadingEvents(false);
-			} catch (error) {
+			} catch (_error) {
 				toast.error("Failed to load your events. Please try again.");
 				setIsLoadingEvents(false);
 			}

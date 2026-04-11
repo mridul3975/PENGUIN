@@ -99,11 +99,15 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 									isSignup ? "translate-y-0" : "-translate-y-1"
 								}`}
 							>
-								<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+								<label
+									htmlFor="username"
+									className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
+								>
 									Username
 								</label>
 								<input
 									type="text"
+									id="username"
 									value={name}
 									onChange={(e) => setName(e.target.value)}
 									placeholder="johndoe"
@@ -115,11 +119,15 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 					</div>
 
 					<div className="space-y-2">
-						<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+						<label
+							htmlFor="email"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
+						>
 							Email address
 						</label>
 						<input
 							type="email"
+							id="email"
 							value={email}
 							onChange={(e) => setEmail(e.target.value)}
 							placeholder="hello@ethereal.ai"
@@ -129,11 +137,15 @@ export default function AuthComponent({ onAuthSuccess }: AuthComponentProps) {
 					</div>
 
 					<div className="space-y-2">
-						<label className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+						<label
+							htmlFor="password"
+							className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground"
+						>
 							Password
 						</label>
 						<input
 							type="password"
+							id="password"
 							value={password}
 							onChange={(e) => setPassword(e.target.value)}
 							placeholder="••••••••••••"
