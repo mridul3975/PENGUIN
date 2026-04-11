@@ -39,7 +39,7 @@ export default function Home() {
 								{logout.isLoading ? "Logging out..." : "Logout"}
 							</Button>
 						</div>
-						<EventsComponent key={authVersion} />
+						<EventsComponent key={authVersion} activeFilter={""} />
 					</>
 				) : (
 					<div className="flex min-h-screen w-full items-center justify-center text-center text-muted-foreground">
