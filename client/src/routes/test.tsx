@@ -1,12 +1,17 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { LayoutDashboard, LogOut, Menu, UserRound } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Loader } from "@/components/custom/Loader";
 import { ThemeToggle } from "@/components/custom/ThemeToggle";
 import { Button } from "@/components/ui/button";
+import {
+	Popover,
+	PopoverContent,
+	PopoverTrigger,
+} from "@/components/ui/popover";
 import { fetchMe, useAuth } from "@/hooks/api/use-auth";
 import type { EventSuccessData } from "@/hooks/api/use-event";
 import { useEvents } from "@/hooks/api/use-event";
-import { GoToDashboardButton } from "@/routes/-comp/buttons/GoToDashboard";
 import { EventGrid } from "@/routes/-comp/landing/EventGrid";
 import { HeroSlideshow } from "@/routes/-comp/landing/HeroSlideshow";
 import { SearchBar } from "@/routes/-comp/landing/SearchBar";
@@ -47,6 +52,7 @@ function ProtectedHomeRoute() {
 	const { getAllEvents } = useEvents();
 	const [searchMode, setSearchMode] = useState<SearchMode>("name");
 	const [searchQuery, setSearchQuery] = useState("");
+	const [isMenuOpen, setIsMenuOpen] = useState(false);
 
 	useEffect(() => {
 		if (getAllEvents.params.limit !== 100) {
@@ -65,6 +71,7 @@ function ProtectedHomeRoute() {
 
 	async function handleLogout() {
 		try {
+			setIsMenuOpen(false);
 			await logout.execute();
 			await navigate({ to: "/auth" });
 		} catch {
@@ -72,9 +79,58 @@ function ProtectedHomeRoute() {
 		}
 	}
 
+	function handleGoToDashboard() {
+		setIsMenuOpen(false);
+		void navigate({ to: "/dashboard" });
+	}
+
+	function handleGoToProfile() {
+		setIsMenuOpen(false);
+		void navigate({ to: "/user-profile" });
+	}
+
 	return (
 		<div className="app-page relative">
-			<div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
+			<div className="absolute right-4 top-4 z-20 flex items-center gap-2 sm:right-6 sm:top-6">
+				<Popover open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+					<PopoverTrigger asChild>
+						<Button variant="outline" size="icon" aria-label="Open menu">
+							<Menu className="h-5 w-5" />
+						</Button>
+					</PopoverTrigger>
+					<PopoverContent align="end" className="w-56 p-2">
+						<div className="space-y-1">
+							<Button
+								type="button"
+								variant="ghost"
+								className="w-full justify-start"
+								onClick={handleGoToDashboard}
+							>
+								<LayoutDashboard className="h-4 w-4" />
+								Go to Dashboard
+							</Button>
+							<Button
+								type="button"
+								variant="ghost"
+								className="w-full justify-start"
+								onClick={handleGoToProfile}
+							>
+								<UserRound className="h-4 w-4" />
+								Profile
+							</Button>
+							<Button
+								type="button"
+								variant="ghost"
+								className="w-full justify-start text-destructive hover:text-destructive"
+								onClick={() => void handleLogout()}
+								disabled={logout.isLoading}
+							>
+								<LogOut className="h-4 w-4" />
+								{logout.isLoading ? "Logging out..." : "Log out"}
+							</Button>
+						</div>
+					</PopoverContent>
+				</Popover>
 				<ThemeToggle />
 			</div>
 
@@ -119,17 +175,6 @@ function ProtectedHomeRoute() {
 					<EventGrid events={visibleEvents} />
 				)}
 
-				{/* Footer */}
-				<div className="app-section-divider flex flex-col items-center gap-4">
-					<GoToDashboardButton />
-					<Button
-						onClick={() => void handleLogout()}
-						disabled={logout.isLoading}
-						variant="outline"
-					>
-						{logout.isLoading ? "Logging out..." : "Logout"}
-					</Button>
-				</div>
 			</div>
 		</div>
 	);
