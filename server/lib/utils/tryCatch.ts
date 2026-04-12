@@ -27,7 +27,7 @@ type AsyncHandler = (
 	req: Request,
 	res: Response,
 	next: NextFunction,
-) => Promise<any>;
+) => Promise<unknown>;
 
 export const tryCatch = (handler: AsyncHandler) => {
 	return async (req: Request, res: Response, next: NextFunction) => {

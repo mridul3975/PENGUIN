@@ -3,8 +3,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useThemeMode } from "@/hooks/use-theme-mode";
 import landingBlackVideoTwo from "../img/landing b 2.mp4";
 import landingBlackVideo from "../img/landing black.mp4";
-import landingWhiteVideoTwo from "../img/lannding w 2.mp4";
 import landingWhiteVideo from "../img/landing white.mp4";
+import landingWhiteVideoTwo from "../img/lannding w 2.mp4";
 
 type HeroSlideshowProps = {
 	children: ReactNode;
@@ -26,21 +26,12 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 	const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
 
 	useEffect(() => {
-		setActiveIndex(0);
-		setReady(false);
-	}, [videos]);
-
-	useEffect(() => {
 		const timer = window.setInterval(() => {
 			setActiveIndex((current) => (current + 1) % videos.length);
 		}, 4000);
 
 		return () => window.clearInterval(timer);
 	}, [videos.length]);
-
-	useEffect(() => {
-		setReady(false);
-	}, [activeIndex, isDark]);
 
 	useEffect(() => {
 		const activeVideo = videoRefs.current[activeIndex];
@@ -63,13 +54,15 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 				return;
 			});
 		}
-	}, [activeIndex, videos]);
+	}, [activeIndex]);
 
 	function goNext() {
+		setReady(false);
 		setActiveIndex((current) => (current + 1) % videos.length);
 	}
 
 	function goPrev() {
+		setReady(false);
 		setActiveIndex((current) => (current - 1 + videos.length) % videos.length);
 	}
 
@@ -85,9 +78,10 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 
 		event.preventDefault();
 		lastWheelAt.current = now;
-		const motion = Math.abs(event.deltaX) > Math.abs(event.deltaY)
-			? event.deltaX
-			: event.deltaY;
+		const motion =
+			Math.abs(event.deltaX) > Math.abs(event.deltaY)
+				? event.deltaX
+				: event.deltaY;
 
 		if (motion > 0) {
 			goNext();
@@ -122,6 +116,11 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 		goPrev();
 	}
 
+	function goToSlide(index: number) {
+		setReady(false);
+		setActiveIndex(index);
+	}
+
 	return (
 		<section className="relative w-full overflow-hidden rounded-[36px] border border-border bg-card shadow-[0_24px_64px_rgba(0,0,0,0.16)]">
 			<div
@@ -134,21 +133,27 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 					const offset = index - activeIndex;
 					return (
 						<video
-							key={`${src}-${index}`}
+							key={src}
 							ref={(el) => {
 								videoRefs.current[index] = el;
 							}}
-							className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${index === activeIndex ? "opacity-100" : "opacity-0"} ${offset === 0
+							className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${index === activeIndex ? "opacity-100" : "opacity-0"} ${
+								offset === 0
 									? "translate-x-0"
 									: offset > 0
 										? "translate-x-12"
 										: "-translate-x-12"
-								}`}
+							}`}
 							autoPlay
 							muted
 							loop
 							playsInline
 							preload="auto"
+							onLoadStart={() => {
+								if (index === activeIndex) {
+									setReady(false);
+								}
+							}}
 							onCanPlay={() => {
 								if (index === activeIndex) {
 									setReady(true);
@@ -179,7 +184,7 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 						<button
 							key={`${video}-dot`}
 							type="button"
-							onClick={() => setActiveIndex(index)}
+							onClick={() => goToSlide(index)}
 							className={`h-2.5 rounded-full transition-all duration-300 ${index === activeIndex ? "w-8 bg-white" : "w-2.5 bg-white/45 hover:bg-white/70"}`}
 							aria-label={`Go to slide ${index + 1}`}
 						/>

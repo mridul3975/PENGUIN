@@ -33,7 +33,7 @@ router.get(
 	tryCatch(async (req, res) => {
 		const page = req.query.page ? parseInt(req.query.page as string, 10) : 1;
 		const pageSize = req.query.pageSize
-			? parseInt(req.query.pageSize as string)
+			? parseInt(req.query.pageSize as string, 10)
 			: 10;
 
 		const users = await getAllUsers(page, pageSize);
@@ -105,17 +105,27 @@ router.post("/signup", async (req, res) => {
 		if (token) {
 			res.cookie("token", token, {
 				httpOnly: true,
-				secure: process.env.NODE_ENV === "production" ? true : false,
+				secure: process.env.NODE_ENV === "production",
 				sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 			});
 			return res.json({ status: "success", data: safeUser });
 		} else {
 			throw new RouteError("Invalid token", 403);
 		}
-	} catch (err: any) {
+	} catch (err: unknown) {
 		// Handle custom route errors
 		if (err instanceof RouteError) {
-			return res.status(err.statusCode).json({ status: "error", message: err.message });
+			return res
+				.status(err.statusCode)
+				.json({ status: "error", message: err.message });
+		}
+
+		if (!(err instanceof Error)) {
+			console.error("Unexpected non-error thrown:", err);
+			return res.status(500).json({
+				status: "error",
+				message: "Internal server error",
+			});
 		}
 
 		// Handle validation errors
@@ -124,22 +134,26 @@ router.post("/signup", async (req, res) => {
 		}
 
 		// Handle database errors (Postgres, etc.)
-		if (err.code && err.code.startsWith("P")) {
+		const maybeErrWithCode = err as { code?: string };
+		if (maybeErrWithCode.code?.startsWith("P")) {
 			// Example: Postgres error codes start with 'P'
 			return res.status(500).json({
 				status: "error",
 				message: "Database error",
 				details: err.message,
-				code: err.code,
+				code: maybeErrWithCode.code,
 			});
 		}
 
 		// Fallback for unexpected errors
 		console.error("Unexpected error:", err);
-		return res.status(500).json({ status: "error", message: "Internal server error", details: err.message });
+		return res.status(500).json({
+			status: "error",
+			message: "Internal server error",
+			details: err.message,
+		});
 	}
 });
-
 
 // /user/login => POST => Login for existing users
 router.post(
@@ -154,7 +168,7 @@ router.post(
 
 		res.cookie("token", jwtToken, {
 			httpOnly: true,
-			secure: process.env.NODE_ENV === "production" ? true : false,
+			secure: process.env.NODE_ENV === "production",
 			sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 		});
 
@@ -167,7 +181,7 @@ router.post(
 	tryCatch(async (_req, res) => {
 		res.clearCookie("token", {
 			httpOnly: true,
-			secure: process.env.NODE_ENV === "production" ? true : false,
+			secure: process.env.NODE_ENV === "production",
 			sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
 		});
 		res.json({ status: "success" });
