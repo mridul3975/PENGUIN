@@ -138,13 +138,12 @@ export function HeroSlideshow({ children }: HeroSlideshowProps) {
 							ref={(el) => {
 								videoRefs.current[index] = el;
 							}}
-							className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${index === activeIndex ? "opacity-100" : "opacity-0"} ${
-								offset === 0
+							className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 ease-out ${index === activeIndex ? "opacity-100" : "opacity-0"} ${offset === 0
 									? "translate-x-0"
 									: offset > 0
 										? "translate-x-12"
 										: "-translate-x-12"
-							}`} 
+								}`}
 							autoPlay
 							muted
 							loop
