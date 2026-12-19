@@ -1,4 +1,4 @@
-# PENGUIN
+# EventHive
 
 A full-stack event app. Hosts create and manage events, and users browse, search and filter them by genre. React on the front, an Express and PostgreSQL API behind it.
 
